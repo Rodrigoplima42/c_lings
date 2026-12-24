@@ -1,0 +1,6 @@
+Para chegar ao número: int x = *(const int *)a;
+~
+Faça o mesmo com o b e compare x com y.
+~
+Um if para cada caso serve. Em uma linha só: return (x > y) - (x < y);
+Uma conta como x - y também parece servir, mas pode não caber em um int.

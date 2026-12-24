@@ -1,0 +1,26 @@
+Um candidato da própria lista
+
+Achar o maior é segurar um candidato e trocar quando aparece um melhor. Um
+candidato inventado pode ganhar de todos, e aí a resposta é um valor que nem
+estava lá.
+
+O mesmo acontece ao procurar o menor:
+
+    int precos[] = {30, 12, 45};
+    int menor = 0;
+    for (int i = 0; i < 3; i++) {
+        if (precos[i] < menor) {
+            menor = precos[i];
+        }
+    }
+    menor   // 0
+
+Nenhum produto custa zero.
+
+Às vezes o que interessa é onde está o maior, e não quanto ele vale. Nesse
+caso, guarde a posição do melhor até agora. Com ela se chega ao valor, e o
+contrário não é verdade.
+
+Onde se erra: na lista vazia. Não há nenhum item, e ler o primeiro já é um
+erro. Ou quem chama garante que há pelo menos um, ou a função precisa de um
+jeito de dizer que não achou.

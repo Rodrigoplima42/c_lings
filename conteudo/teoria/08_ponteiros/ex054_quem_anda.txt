@@ -1,0 +1,27 @@
+Quem age primeiro
+
+Com dois operadores no mesmo nome, um deles age antes. O ++ depois do nome é
+mais forte que o *. Então *p++ é *(p++): entrega o valor atual, e o ponteiro
+anda.
+
+    char s[] = "abc";
+    char *p = s;
+    *p++    // 'a'
+    *p      // 'b'
+    (*p)++;
+    s       // "acc"
+
+Com os parênteses, o ponteiro ficou parado, e quem mudou foi a letra: o b
+virou c.
+
+O *p++ parece estranho, mas é muito usado para ler e andar em um passo só.
+Ele é a alma de uma linha famosa, que copia um texto inteiro:
+
+    char copia[4];
+    char *de = s, *para = copia;
+    while ((*para++ = *de++)) {}
+    copia   // "acc"
+
+Onde se erra: escrever *p++ sozinho em uma linha. O valor é lido e jogado
+fora, e só o ponteiro andou. É isso que "value computed is not used" quer
+dizer.

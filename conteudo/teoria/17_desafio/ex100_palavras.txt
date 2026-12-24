@@ -1,0 +1,25 @@
+As peças juntas
+
+O programa é uma linha de montagem: lê uma palavra, arruma, conta e, no fim,
+ordena e mostra. Cada função cuida de uma etapa e não sabe das outras.
+
+A parte delicada é a memória, que tem dois níveis: a lista, que cresce, e o
+texto de cada palavra. O array em que a palavra é lida é sempre o mesmo, e a
+leitura seguinte escreve por cima. Guardar só o endereço não basta:
+
+    char lida[10] = "sol";
+    char *guardada = lida;
+    strcpy(lida, "mar");
+    guardada   // "mar"
+
+Cada palavra precisa da própria cópia, e cada cópia, do próprio free.
+
+Para ordenar por dois critérios, o segundo só é olhado quando o primeiro
+empata.
+
+Depois daqui, escreva algo seu, como um jogo da velha ou uma agenda em
+arquivo. O livro clássico é "The C Programming Language", de Kernighan e
+Ritchie.
+
+Onde se erra: escrever as quatro funções e só então compilar. Faça uma, veja
+a saída mudar e siga para a próxima.

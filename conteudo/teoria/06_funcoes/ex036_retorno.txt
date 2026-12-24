@@ -1,0 +1,26 @@
+O que sobra no caminho
+
+O return entrega um valor e encerra a função ali mesmo. Cada if que devolve
+elimina um caso, e quem chega ao fim é o que sobrou.
+
+    const char *faixa(int idade) {
+        if (idade < 12) {
+            return "criança";
+        }
+        if (idade < 18) {
+            return "adolescente";
+        }
+        return "adulto";
+    }
+
+    faixa(15)   // "adolescente"
+
+Se uma função acaba sem return, o C não põe um 0 no lugar. Quem chamou lê o
+lugar em que o valor deveria estar, e leva o que houver lá. É comportamento
+indefinido.
+
+A única exceção é o main: chegar ao fim dele vale como sucesso.
+
+Onde se erra: cobrir só os casos em que você pensou. O gcc diz que há um
+caminho sem return, mas não diz qual. Depois de testar "maior" e "menor",
+pergunte sempre pelo igual.

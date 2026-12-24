@@ -1,0 +1,5 @@
+Quem deve parar o for é o break, então a condição do meio pode ficar vazia: for (int i = 0;; i++)
+~
+Os dois if vêm antes da soma.
+~
+if (numeros[i] == 0) break; e if (numeros[i] < 0) continue;

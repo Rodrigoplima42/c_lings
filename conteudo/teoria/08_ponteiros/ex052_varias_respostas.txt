@@ -1,0 +1,28 @@
+Envelopes para preencher
+
+Uma função devolve um valor só. Para os outros, quem chama reserva o lugar e
+passa o endereço, como quem entrega envelopes vazios para a função
+preencher.
+
+    bool dividir(int a, int b, int *quociente, int *resto) {
+        if (b == 0) {
+            return false;
+        }
+        *quociente = a / b;
+        *resto = a % b;
+        return true;
+    }
+
+    int q, r;
+    dividir(17, 5, &q, &r)   // true
+    q                        // 3
+    r                        // 2
+
+O return ficou livre para dizer se deu certo. É um dos jeitos mais comuns do
+C de avisar um erro, já que ele não tem exceções.
+
+Dentro da função, o nome sozinho é o endereço do envelope, e com * é o que
+está nele. Isso vale para ler e para guardar.
+
+Onde se erra: usar os resultados sem olhar a resposta. Se a função desistiu
+no meio, os envelopes continuam com o lixo que já tinham.

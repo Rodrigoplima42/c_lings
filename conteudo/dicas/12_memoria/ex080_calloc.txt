@@ -1,0 +1,5 @@
+O laço soma 1 ao que já estava em cada posição, e lá havia lixo.
+~
+Troque o malloc por calloc, com dois argumentos.
+~
+Escreva: int *vezes = calloc(26, sizeof *vezes);

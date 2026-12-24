@@ -1,0 +1,3 @@
+Quem imprime é a própria função.
+~
+Só chame, sem printf em volta: saudar("Ana");

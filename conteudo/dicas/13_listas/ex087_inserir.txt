@@ -1,0 +1,5 @@
+Quem aponta para quem? O nó novo é que vem antes da lista antiga.
+~
+O próximo do novo é a lista: novo->proximo = lista;
+~
+E o começo agora é o novo: return novo;

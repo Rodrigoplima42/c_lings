@@ -1,0 +1,26 @@
+O número da casa
+
+A memória é uma rua com bilhões de casas numeradas, e em cada uma mora um
+byte. Um ponteiro é uma variável que guarda um desses números. Ele ocupa 8
+bytes, aponte para o que apontar.
+
+    double nota = 7;
+    double *p = &nota;
+    *p         // 7
+    sizeof p   // 8
+    nota = 9;
+    *p         // 9
+
+O p não guarda a nota, e sim onde ela está. Por isso a mudança também
+aparece por ele.
+
+O tipo do ponteiro diz quantos bytes ler naquele endereço, e como.
+
+O * tem dois papéis. Em double *p, faz parte da declaração. Depois, em *p, é
+uma ordem: vá até lá.
+
+Para ver um endereço, o printf tem o %p. Ele muda a cada execução, de
+propósito, para dificultar ataques.
+
+Onde se erra: criar dois de uma vez. int *p, q; cria um ponteiro e um int,
+porque o * vale só para o nome ao lado.

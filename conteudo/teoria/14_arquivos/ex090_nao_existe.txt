@@ -1,0 +1,22 @@
+Abrir pode falhar
+
+Um arquivo está fora do seu controle. Alguém pode apagá-lo, mudar o nome ou
+proibir a leitura, e isso não é um defeito do programa. Conferir o fopen faz
+parte de usá-lo.
+
+O motivo fica em uma variável chamada errno, do errno.h, e a strerror o
+transforma em texto:
+
+    FILE *f = fopen("nao/existe.txt", "r");
+    strerror(errno)   // "No such file or directory"
+    f == NULL         // 1
+
+A perror junta as duas coisas e escreve o motivo na saída de erros.
+
+O caminho parte da pasta em que você estava ao chamar o programa, e não da
+pasta em que o programa está. É a causa mais comum de um arquivo que
+"existe" e não é achado.
+
+Onde se erra: perguntar antes se o arquivo existe, e só então abrir. Entre
+uma coisa e outra, ele pode sumir. Tente abrir e olhe a resposta. E, se
+falhou, não há nada para fechar.

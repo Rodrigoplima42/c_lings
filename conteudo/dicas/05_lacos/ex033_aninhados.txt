@@ -1,0 +1,5 @@
+Saiu um quadrado: toda linha tem quatro colunas.
+~
+Quantas colunas tem a linha 1? E a linha 2?
+~
+A condição de dentro é: coluna <= linha

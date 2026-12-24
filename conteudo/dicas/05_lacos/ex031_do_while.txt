@@ -1,0 +1,5 @@
+Com n igual a 0, o while nem começa.
+~
+Leve a condição para o fim: do { ... } while (n > 0);
+~
+Não esqueça o ponto e vírgula depois do while.

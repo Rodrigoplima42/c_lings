@@ -1,0 +1,5 @@
+O tipo de retorno já está certo. O estouro acontece antes, na multiplicação.
+~
+O tipo que cabe é o long long.
+~
+Escreva: return (long long)anos * segundos_no_ano;

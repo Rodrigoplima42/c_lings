@@ -1,0 +1,27 @@
+De quem é cada pedaço
+
+Um ponteiro dentro de um struct é só um endereço. O free devolve o bloco que
+recebeu e não segue os endereços anotados nele. É como jogar fora uma
+agenda: as casas que estão nela continuam de pé.
+
+Um par de funções resolve bem: uma cria tudo, a outra apaga tudo. Quem usa
+nem precisa saber quantos pedaços há.
+
+    typedef struct {
+        int *itens;
+        int total;
+    } Lista;
+
+    Lista criar(int total) {
+        return (Lista){calloc(total, sizeof(int)), total};
+    }
+
+    Lista a = criar(3);
+    a.itens[2]   // 0
+    free(a.itens);
+
+Desmonte na ordem inversa da montagem, de dentro para fora.
+
+Onde se erra: copiar um struct assim com =. A cópia leva só o endereço, e os
+dois passam a dividir a mesma memória. Mudar por um muda pelo outro, e
+devolver pelos dois é devolver duas vezes.

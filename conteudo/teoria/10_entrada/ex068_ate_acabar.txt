@@ -1,0 +1,20 @@
+A leitura que responde
+
+A scanf não devolve o que leu, e sim quantos valores conseguiu guardar. Um 0
+quer dizer que havia algo, mas não servia. No fim da entrada vem EOF, que é
+-1.
+
+    int n;
+    sscanf("12 ovos", "%d", &n)   // 1
+    sscanf("ovos", "%d", &n)      // 0
+    sscanf("", "%d", &n)          // -1
+
+Como a leitura e a resposta são a mesma chamada, ela pode ser a própria
+condição de um laço. Cada volta tenta ler, e só entra se deu certo.
+
+No terminal, Ctrl + D diz que a entrada acabou. Quando ela vem de um
+arquivo, com ./programa < dados.txt, acaba sozinha.
+
+Onde se erra: testar só se chegou o EOF. O que não serve continua na fila, e
+a próxima leitura tropeça no mesmo lugar, para sempre. Compare com a
+quantidade que você pediu, e os dois casos ficam resolvidos.

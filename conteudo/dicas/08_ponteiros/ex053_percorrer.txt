@@ -1,0 +1,5 @@
+É um for comum, mas quem anda é um ponteiro: const int *p = inicio
+~
+Ele continua enquanto p < fim, e a cada volta p++.
+~
+Dentro do laço: soma += *p;

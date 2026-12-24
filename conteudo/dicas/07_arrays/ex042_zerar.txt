@@ -1,0 +1,5 @@
+O laço soma 1 ao que já havia em cada posição. O que havia?
+~
+Dê um valor inicial ao array na linha em que ele é criado.
+~
+Escreva: int vezes[7] = {0};

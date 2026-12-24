@@ -1,0 +1,23 @@
+O endereço que não existe
+
+NULL é um valor especial de ponteiro: não há nada lá. O sistema proíbe o uso
+do começo da memória, então seguir um ponteiro nulo derruba o programa na
+hora. É melhor assim do que ir parar em um endereço qualquer e estragar algo
+em silêncio.
+
+    const char *achado = strchr("abacate", 'z');
+    achado == NULL   // 1
+
+Em um if, NULL é falso. Por isso if (p) e if (p != NULL) dizem o mesmo.
+
+A conferência também pode ir na mesma linha do uso, porque o || para no
+primeiro sim:
+
+    int *p = NULL;
+    p == NULL || *p > 0   // 1
+
+Um ponteiro criado sem valor não é NULL. Ele tem lixo, como qualquer
+variável. Se ainda não há para onde apontar, dê NULL a ele.
+
+Onde se erra: conferir depois de usar. O compilador pode concluir que, se
+você já usou, ele não era nulo, e apagar o seu if. A pergunta vem primeiro.

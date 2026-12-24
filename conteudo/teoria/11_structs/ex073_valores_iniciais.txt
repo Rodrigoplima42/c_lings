@@ -1,0 +1,27 @@
+O que falta vira zero
+
+A regra é a mesma dos arrays. Se você dá valor a um pedaço, o resto é
+zerado. Se não dá a nenhum, tudo é lixo.
+
+    typedef struct {
+        int x, y, z;
+        const char *nome;
+    } Ponto3;
+
+    Ponto3 p = {.y = 5};
+    p.x              // 0
+    p.nome == NULL   // 1
+
+Com o nome do campo, a ordem não importa, e quem lê não precisa decorar a
+planta. Se um dia entrar um campo novo no meio, nada sai do lugar.
+
+A mesma forma serve depois, para trocar o valor inteiro:
+
+    p = (Ponto3){.z = 9};
+    p.y   // 0
+    p.z   // 9
+
+O 5 sumiu, porque o valor novo veio completo, com os zeros dele.
+
+Onde se erra: criar vazio e preencher campo por campo. Funciona hoje, e cada
+campo acrescentado ao struct vira um lugar esquecido.

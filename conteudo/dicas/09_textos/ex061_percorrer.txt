@@ -1,0 +1,5 @@
+O for continua enquanto texto[i] != '\0'.
+~
+Dentro dele, um if compara texto[i] com a letra.
+~
+Um char é um número, então aqui o == serve: if (texto[i] == letra)

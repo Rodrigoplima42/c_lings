@@ -1,0 +1,5 @@
+O dinheiro entrou em uma cópia da conta, que some no fim da função.
+~
+O parâmetro vira Conta *conta, e o main passa &ana.
+~
+Dentro da função, troque o ponto pela seta: conta->saldo += valor;

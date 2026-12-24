@@ -1,0 +1,10 @@
+Comece pela contar. Procure a palavra com a strcmp e, se achar, some 1 e saia com return.
+~
+Se for nova, aumente a lista em um lugar:
+c->itens = realloc(c->itens, (c->total + 1) * sizeof *c->itens);
+~
+O texto novo precisa de uma cópia, feita com strdup, porque o main usa sempre o mesmo array.
+~
+Na comparar, const Palavra *x = a; dá acesso a x->vezes. No empate, devolva a strcmp dos textos.
+~
+Na liberar, faça um free para o texto de cada palavra e, no fim, um para c->itens.

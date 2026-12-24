@@ -1,0 +1,5 @@
+Na segunda linha, o v[i] já não é mais o que era.
+~
+Antes das duas linhas: int guardado = v[i];
+~
+A última linha usa o guardado, e não o v[i].

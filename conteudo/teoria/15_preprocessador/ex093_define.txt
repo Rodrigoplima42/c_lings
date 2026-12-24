@@ -1,0 +1,22 @@
+Trocar antes de compilar
+
+O preprocessador não sabe C. Ele troca um nome por um texto, e só depois o
+compilador lê o resultado. O comando gcc -E arquivo.c mostra o que sobrou.
+
+    #define LADO 4
+    #define CASAS (LADO * LADO)
+
+    CASAS   // 16
+    int linha[LADO] = {0};
+    sizeof linha   // 16
+
+Tudo o que vem depois do nome, até o fim da linha, entra na troca. Se houver
+pontuação ali, ela vai junto para cada lugar em que o nome aparece.
+
+O nome não é uma variável: não tem tipo e não ocupa memória. Ele vale dali
+para baixo, sem respeitar chaves. O costume de usar maiúsculas avisa quem
+lê.
+
+Onde se erra: procurar o defeito na linha em que o nome é usado. Ela parece
+perfeita, e a mensagem não faz sentido. Quando isso acontecer, olhe a
+definição e faça a troca de cabeça.

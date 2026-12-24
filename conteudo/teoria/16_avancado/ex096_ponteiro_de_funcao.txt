@@ -1,0 +1,23 @@
+O endereço de uma função
+
+As instruções do programa também moram na memória. O nome de uma função, sem
+os parênteses, vale o endereço dela. Com eles, é uma chamada.
+
+    int soma(int a, int b) { return a + b; }
+    int produto(int a, int b) { return a * b; }
+
+    int (*op)(int, int) = soma;
+    op(3, 4)   // 7
+    op = produto;
+    op(3, 4)   // 12
+
+Leia de dentro para fora: op é um ponteiro, para uma função que recebe dois
+int e devolve um int. Os parênteses em volta de *op são obrigatórios. Sem
+eles, seria uma função que devolve um ponteiro.
+
+É assim que o C aceita um comportamento como argumento: em que ordem pôr uma
+lista, o que fazer quando alguém clica em um botão.
+
+Onde se erra: passar uma chamada no lugar do nome. Em aplicar(soma(3, 4)), a
+soma roda antes, e o que chega é o número 7. Quem recebe não tem mais o que
+chamar.

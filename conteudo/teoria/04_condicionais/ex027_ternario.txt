@@ -1,0 +1,21 @@
+Escolher um valor
+
+O if escolhe o que fazer. O ternário escolhe um valor, e por isso cabe onde
+um if não cabe: no meio de uma conta ou de um printf.
+
+    int n = 1;
+    printf("%d %s\n", n, n == 1 ? "item" : "itens");   // 1 item
+
+Ele também resolve o valor de um const que depende de uma condição:
+
+    const int frete = n > 3 ? 0 : 15;
+    frete   // 15
+
+Só o lado escolhido é calculado. Em b != 0 ? 10 / b : 0, a divisão não
+acontece quando b é 0.
+
+O nome vem de ele ser o único operador do C com três partes.
+
+Onde se erra: esquecer que ele é fraco. Em n > 3 ? 0 : 15 + 5, o 5 só entra
+no segundo lado. Se ele faz parte de uma conta maior, ponha tudo entre
+parênteses. E, com mais de duas opções, volte ao if.

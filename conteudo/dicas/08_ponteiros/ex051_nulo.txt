@@ -1,0 +1,5 @@
+Confira antes de usar o *p.
+~
+Um ponteiro pode ser comparado com NULL, como qualquer valor.
+~
+No começo: if (p == NULL) { return 0; }

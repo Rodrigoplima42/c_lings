@@ -1,0 +1,5 @@
+A função criar pede memória duas vezes: a strdup também usa malloc.
+~
+A função apagar precisa de dois free. O do nome vem primeiro.
+~
+Antes do free(p): free(p->nome);

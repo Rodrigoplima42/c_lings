@@ -1,0 +1,22 @@
+Quem pede devolve
+
+O C não tem um coletor de lixo, como o de Java e o de Python. Ninguém
+percebe que uma memória ficou sem uso. Ela só volta quando você manda.
+
+    char *s = malloc(4);
+    strcpy(s, "sol");
+    s   // "sol"
+    free(s);
+
+Quando o programa acaba, o sistema recolhe tudo, e por isso um vazamento em
+um programa curto não aparece. Em um navegador ou em um servidor, alguns
+bytes por segundo viram gigabytes.
+
+Para cada malloc, um free, e um só. Devolver o mesmo endereço duas vezes é
+comportamento indefinido. Já free(NULL) é permitido, e não faz nada.
+
+Fora daqui, o programa mais conhecido para achar vazamentos é o valgrind.
+
+Onde se erra: sair da função no meio, com um return antes do free. Outro
+jeito é perder o endereço, apontando o ponteiro para outra coisa enquanto a
+memória antiga ainda não foi devolvida.

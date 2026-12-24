@@ -1,0 +1,5 @@
+Todo número é maior que 0 ou menor que 10. Aqui, precisa ser as duas coisas.
+~
+Troque o "ou" por "e".
+~
+Escreva: return nota >= 0 && nota <= 10;

@@ -1,0 +1,20 @@
+Um printf que escreve na memória
+
+A snprintf aceita todos os códigos do printf, mas escreve em um array. O
+tamanho que ela recebe inclui o zero do fim, e ela sempre o põe.
+
+    char hora[6];
+    snprintf(hora, sizeof hora, "%02d:%02d", 8, 5);
+    hora   // "08:05"
+
+Ela devolve quantos caracteres o texto inteiro teria, mesmo que tenha
+cortado. Se o número não for menor que o tamanho do array, faltou espaço.
+Com tamanho 0, ela não escreve nada e só faz a conta:
+
+    snprintf(NULL, 0, "%d anos", 100)   // 8
+
+Em C, o + não junta textos. Entre dois endereços, ele nem existe.
+
+Onde se erra: usar sizeof no destino dentro de uma função. Ali o array já
+virou um ponteiro, e a conta daria sempre 8. É por isso que quem chama manda
+o tamanho junto.

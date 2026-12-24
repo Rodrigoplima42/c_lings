@@ -1,0 +1,5 @@
+Com a fgets, a exclamação cai para a linha de baixo: é o '\n' que veio junto.
+~
+strcspn(nome, "\n") diz em que posição está o '\n'.
+~
+Escreva: nome[strcspn(nome, "\n")] = '\0';

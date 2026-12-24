@@ -1,0 +1,3 @@
+Só o printf pertence ao if. O preco = 0 acontece sempre.
+~
+Ponha as duas linhas entre { e }

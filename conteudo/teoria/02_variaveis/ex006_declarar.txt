@@ -1,0 +1,24 @@
+Um pedaço da memória com nome
+
+Declarar reserva um espaço na memória, dá um nome a ele e diz como ler os
+bytes que estão lá. Um tipo é isto: um tamanho e um jeito de ler.
+
+    int ano = 2026;
+    double altura = 1.75;
+    sizeof ano      // 4
+    sizeof altura   // 8
+
+O sizeof diz quantos bytes algo ocupa.
+
+O C não guarda o tipo junto do valor. Com o programa rodando, só restam os
+bytes, e quem sabe o que eles são é o código que o gcc gerou. Por isso o
+tipo nunca muda.
+
+Dá para declarar várias do mesmo tipo de uma vez:
+
+    int a = 1, b = 2;
+    a + b   // 3
+
+Onde se erra: ler "undeclared" e procurar um erro de digitação. Às vezes o
+nome está certo, e só nunca foi apresentado. Maiúsculas e minúsculas também
+contam: Total e total são dois nomes.

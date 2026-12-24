@@ -1,0 +1,3 @@
+É a mesma conta dos minutos, mas o que interessa é o resto.
+~
+Escreva: return total % 60;

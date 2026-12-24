@@ -1,0 +1,27 @@
+Primeiro a linha
+
+Leia da esquerda para a direita, um passo de cada vez. agenda é a tabela.
+agenda[1] é uma linha, um struct inteiro. agenda[1].ramal é um campo dele.
+
+    typedef struct {
+        char nome[10];
+        int ramal;
+    } Contato;
+
+    Contato agenda[] = {{"Ana", 10}, {"Bia", 20}};
+    agenda[1].nome      // "Bia"
+    agenda[1].nome[0]   // 'B'
+    agenda[0].ramal     // 10
+
+A tabela não tem ramal. Quem tem é cada linha.
+
+Copiar uma linha para uma variável dá uma cópia, e mudá-la não muda a
+tabela. Para isso, use a posição direto ou um ponteiro:
+
+    Contato *c = &agenda[0];
+    c->ramal = 99;
+    agenda[0].ramal   // 99
+
+Onde se erra: seguir a sugestão da mensagem, que fala em ->. O nome do array
+vira um ponteiro, então a seta até existe, mas ela só alcança a primeira
+linha.

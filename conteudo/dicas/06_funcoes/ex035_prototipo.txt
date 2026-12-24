@@ -1,0 +1,5 @@
+O protótipo vai antes do main.
+~
+Copie a primeira linha da função e troque a chave por ;
+~
+Escreva: int dobro(int n);

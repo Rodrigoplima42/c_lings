@@ -1,0 +1,23 @@
+A conta não sabe para onde vai
+
+O tipo de uma conta sai dos dois lados dela, e não de quem vai receber.
+Entre dois int, o resultado é int, mesmo que a função devolva double. A
+conversão vem depois, quando o pedaço já se perdeu.
+
+    double metade = 7 / 2;
+    metade    // 3
+    9 / 4.0   // 2.25
+
+Basta um dos lados ser double, e o outro é convertido antes da conta. Se os
+dois são variáveis, converta uma: (double)a / b.
+
+A divisão inteira tem o seu uso. Com 23 ovos e caixas de 6, quantas ficam
+cheias?
+
+    23 / 6   // 3
+    -7 / 2   // -3
+
+Ela corta na direção do zero.
+
+Onde se erra: converter tarde demais. (double)(7 / 2) divide primeiro e
+converte o 3. Os parênteses decidem o que é convertido.

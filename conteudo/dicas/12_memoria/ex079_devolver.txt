@@ -1,0 +1,5 @@
+O programa funciona, mas falta uma linha no fim.
+~
+A função free recebe o mesmo ponteiro que o malloc devolveu.
+~
+Antes do return: free(notas);

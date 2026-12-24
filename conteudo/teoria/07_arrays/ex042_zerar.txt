@@ -1,0 +1,25 @@
+O que falta vira zero
+
+Em uma lista de valores iniciais, os que faltam viram zero. É uma regra do
+C, e vale para qualquer quantidade:
+
+    int v[5] = {7, 8};
+    v[1]   // 8
+    v[4]   // 0
+
+Por isso, dar 0 só ao primeiro já zera tudo. E por isso {5} não enche o
+array de cincos: só o primeiro vira 5.
+
+Dá até para dizer a posição de cada valor:
+
+    int dias[13] = {[2] = 28, [4] = 30};
+    dias[4]   // 30
+    dias[1]   // 0
+
+Usar o valor como posição, como neste exercício, é um jeito clássico de
+contar: a posição 6 guarda quantas vezes saiu o 6. O array tem 7 lugares
+para o 6 existir, e o 0 fica sem uso.
+
+Onde se erra: contar em cima do lixo. Um contador soma ao que já havia. Aqui
+o gcc não percebeu, porque o array é preenchido por partes, e só o resultado
+denuncia.

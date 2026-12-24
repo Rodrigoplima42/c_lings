@@ -1,0 +1,5 @@
+A primeira senha saiu 0: a função devolveu o valor de antes da soma.
+~
+Mude o ++ de lado.
+~
+Escreva: return ++ultima;

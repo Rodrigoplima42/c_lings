@@ -1,0 +1,28 @@
+Fazer ou responder
+
+Há funções que respondem e funções que fazem. As que respondem devolvem um
+valor, e a chamada pode ir no meio de uma conta. As que fazem são void, e a
+chamada é uma instrução inteira.
+
+    void repetir(char c, int vezes) {
+        for (int i = 0; i < vezes; i++) {
+            printf("%c", c);
+        }
+    }
+
+    repetir('=', 5);   // =====
+
+Escrever na tela não é devolver. O printf põe na tela, e o programa não fica
+com nada para usar. O return entrega a quem chamou, e nada aparece.
+
+Dentro de uma função void, um return sem valor serve só para sair antes.
+
+O próprio printf responde: devolve quantos bytes escreveu.
+
+    int n = printf("café\n");
+    n   // 6
+
+São 4 letras, com o é ocupando 2 bytes, mais o \n.
+
+Onde se erra: procurar o defeito na função. "Invalid use of void" fala de
+quem chamou, que esperava um valor onde não há nenhum.

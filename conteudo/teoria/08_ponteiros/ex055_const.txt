@@ -1,0 +1,23 @@
+Olhar sem tocar
+
+Em const int *p, o const protege o que está no endereço. O ponteiro em si
+pode apontar para outro lugar:
+
+    int x = 1, y = 2;
+    const int *p = &x;
+    p = &y;
+    *p        // 2
+    *p = 5;   // não compila
+
+Leia de trás para a frente: p é um ponteiro para um int que não muda. O
+contrário também existe. Em int *const p, o endereço é fixo, e o valor pode
+mudar.
+
+Prometer menos poder é sempre permitido: um int * entra onde se pede const
+int *. O caminho inverso quebraria a promessa de outra pessoa.
+
+Repare na biblioteca. A strcpy recebe um char * e um const char *. Só pela
+assinatura já se vê quem é escrito e quem é lido.
+
+Onde se erra: deixar para depois. Uma função que só lê e não diz isso obriga
+quem a chama a abrir mão do const também, e o problema se espalha.

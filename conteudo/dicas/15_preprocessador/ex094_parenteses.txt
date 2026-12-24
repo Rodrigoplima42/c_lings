@@ -1,0 +1,5 @@
+DOBRO(3 + 1) virou 3 + 1 * 2, e a multiplicação vem primeiro.
+~
+Com (x) * 2, a segunda conta dá certo, mas a terceira vira 100 / (5) * 2.
+~
+Escreva: #define DOBRO(x) ((x) * 2)

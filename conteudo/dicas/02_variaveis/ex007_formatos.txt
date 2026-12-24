@@ -1,0 +1,5 @@
+Veja o tipo de cada variável e procure-o na lista.
+~
+Para o preço, a saída esperada tem duas casas depois do ponto.
+~
+Na ordem: %d, %.2f e %c.

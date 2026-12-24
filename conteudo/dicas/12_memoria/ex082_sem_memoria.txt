@@ -1,0 +1,5 @@
+No segundo pedido, o v vale NULL, e o laço tenta usá-lo.
+~
+Confira o v logo depois do malloc, como em qualquer ponteiro que pode ser nulo.
+~
+Antes do for: if (v == NULL) { return NULL; }

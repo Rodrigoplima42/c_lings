@@ -1,0 +1,3 @@
+O erro costuma aparecer na linha de baixo, ou no fim da linha em que o símbolo falta.
+~
+A linha do printf precisa terminar com ;

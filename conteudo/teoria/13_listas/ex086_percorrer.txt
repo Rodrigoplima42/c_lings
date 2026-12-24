@@ -1,0 +1,26 @@
+Uma corrente de endereços
+
+Em um array, os itens ficam colados. Em uma lista ligada, cada um pode estar
+em um canto da memória, e só sabe onde está o próximo. A lista inteira é o
+endereço do primeiro.
+
+    typedef struct Vagao {
+        int carga;
+        struct Vagao *seguinte;
+    } Vagao;
+
+    Vagao ultimo = {5, NULL};
+    Vagao primeiro = {7, &ultimo};
+    primeiro.seguinte->carga              // 5
+    primeiro.seguinte->seguinte == NULL   // 1
+
+Um vagão guarda o endereço de outro, e não um vagão inteiro. Se guardasse, o
+tamanho seria infinito.
+
+O NULL faz dois papéis: marca o fim da corrente e também é a lista vazia. Um
+laço bem escrito trata os dois sem nenhum if.
+
+Não há posições. Para chegar ao centésimo, é preciso passar pelos outros 99.
+
+Onde se erra: parar quando o próximo é NULL, em vez de quando o atual é
+NULL. O último fica de fora, e uma lista vazia derruba o programa.

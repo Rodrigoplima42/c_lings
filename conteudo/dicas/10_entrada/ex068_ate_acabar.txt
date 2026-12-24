@@ -1,0 +1,5 @@
+O programa só lê o primeiro.
+~
+Repita enquanto o scanf devolver 1.
+~
+Escreva: while (scanf("%d", &numero) == 1) { soma += numero; }

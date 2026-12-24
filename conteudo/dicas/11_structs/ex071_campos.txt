@@ -1,0 +1,5 @@
+O main usa livro.paginas, mas o struct só tem o título.
+~
+Um campo é escrito como uma variável: tipo, nome e ponto e vírgula.
+~
+Dentro do struct, escreva: int paginas;

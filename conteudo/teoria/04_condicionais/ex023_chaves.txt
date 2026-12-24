@@ -1,0 +1,23 @@
+Uma instrução ou um bloco
+
+Um if controla uma coisa só: a próxima instrução. As chaves juntam várias em
+um bloco, e um bloco conta como uma. O mesmo vale para o else, o for e o
+while.
+
+    int x = 1;
+    if (x > 5)
+        x = 100;
+    x++;
+    x   // 2
+
+Para o compilador, o recuo é só espaço. Ele existe para as pessoas e, quando
+mente, elas acreditam.
+
+Em 2014, uma linha "goto fail;" repetida embaixo de um if sem chaves
+desligou uma conferência de segurança dos iPhones e dos Macs. Era código em
+C, revisado por muita gente. Depois disso, o gcc ganhou o aviso que você
+está vendo.
+
+Onde se erra: acrescentar uma segunda linha a um if que nasceu sem chaves.
+Quem as usa sempre, até com uma linha só, não passa por isso. Muitas equipes
+tornam isso uma regra.

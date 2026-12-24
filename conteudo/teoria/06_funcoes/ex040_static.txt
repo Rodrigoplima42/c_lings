@@ -1,0 +1,25 @@
+Uma área que não some
+
+Uma variável comum mora na pilha e some com a função. Uma static mora em uma
+área fixa, que existe do começo ao fim do programa. O nome continua valendo
+só dentro da função, mas o valor fica.
+
+    int senha(void) {
+        static int ultima = 100;
+        ultima += 5;
+        return ultima;
+    }
+
+    senha()   // 105
+    senha()   // 110
+
+O valor inicial é dado uma vez só, antes de o programa começar. A linha não
+roda de novo a cada chamada.
+
+Fora de uma função, a mesma palavra quer dizer outra coisa: aquilo só pode
+ser usado dentro daquele arquivo.
+
+Onde se erra: usar static para guardar um resultado e devolver o endereço
+dele. Todas as chamadas dividem a mesma variável, e a segunda apaga o que a
+primeira entregou. Algumas funções antigas da biblioteca são assim, e a
+documentação avisa.

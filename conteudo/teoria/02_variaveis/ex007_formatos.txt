@@ -1,0 +1,23 @@
+O printf acredita em você
+
+O printf não sabe o que recebeu. Na chamada só vão bytes, e é o formato que
+diz como ler cada valor. Se ele promete um double e chega um int, o printf
+lê no lugar errado, e sai lixo.
+
+Entre o % e a letra cabem ajustes:
+
+    printf("%5d|\n", 42);        //    42|
+    printf("%-5d|\n", 42);       // 42   |
+    printf("%05d\n", 42);        // 00042
+    printf("%.3f\n", 3.14159);   // 3.142
+    printf("%d%%\n", 50);        // 50%
+
+O número é a largura. O sinal de menos alinha à esquerda, o 0 completa com
+zeros, e o que vem depois do ponto são as casas. Para escrever um %, use
+dois.
+
+Hoje o gcc lê o formato e confere os tipos para você. Durante muito tempo,
+ninguém conferia.
+
+Onde se erra: pôr mais códigos do que valores. O printf não percebe que
+falta um. Ele lê o que estiver no lugar e mostra.

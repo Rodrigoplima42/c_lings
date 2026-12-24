@@ -1,0 +1,25 @@
+Ler é escrever na sua variável
+
+A scanf é o printf ao contrário: lê o que foi digitado, transforma no tipo
+pedido e guarda. Para guardar na sua variável, ela precisa saber onde ela
+mora.
+
+A sscanf faz o mesmo com um texto pronto, e é boa para testar:
+
+    int dia, mes;
+    sscanf("25/12", "%d/%d", &dia, &mes);
+    dia   // 25
+    mes   // 12
+
+O que não é código no formato precisa aparecer igual na entrada, como a
+barra. Já um espaço aceita qualquer quantidade de espaços e de quebras de
+linha.
+
+O nome de um array já é um endereço, então um texto vai sem o &.
+
+Cuidado com o double: no printf ele é %f, e na scanf é %lf. Com %f, ela
+preencheria só metade dos bytes.
+
+Onde se erra: mandar o valor no lugar do endereço. A scanf usa aquele número
+como se fosse um endereço e escreve lá. Sem o aviso do gcc, o programa
+estragaria um lugar qualquer da memória.

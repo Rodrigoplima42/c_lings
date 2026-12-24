@@ -1,0 +1,5 @@
+Pergunte o tamanho de um só e multiplique.
+~
+O sizeof aceita o nome de um tipo entre parênteses: sizeof(double)
+~
+Escreva: return quantidade_de_doubles * sizeof(double);

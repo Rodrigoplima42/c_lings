@@ -1,0 +1,5 @@
+Dá para fazer conta com um char, como com um int.
+~
+Some 1 à letra que chegou.
+~
+Escreva: return letra + 1;

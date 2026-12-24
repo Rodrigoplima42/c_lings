@@ -1,0 +1,5 @@
+Em C, o + não junta textos.
+~
+O formato tem dois %s, com um espaço no meio.
+~
+Escreva: snprintf(destino, tamanho, "%s %s", nome, sobrenome);

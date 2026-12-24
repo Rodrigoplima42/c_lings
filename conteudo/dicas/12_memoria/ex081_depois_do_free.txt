@@ -1,0 +1,5 @@
+A soma lê o array quando ele já foi devolvido.
+~
+O free vem depois do último uso.
+~
+Troque a ordem das duas linhas: primeiro a soma, depois o free(v);

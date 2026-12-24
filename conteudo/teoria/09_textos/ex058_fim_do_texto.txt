@@ -1,0 +1,23 @@
+Um texto é um combinado
+
+O C não tem um tipo para textos. Tem arrays de char e um combinado: o texto
+vai até o primeiro '\0'. Todas as funções seguem isso, e ninguém confere.
+
+    char s[10] = "mar";
+    sizeof s    // 10
+    strlen(s)   // 3
+    s[3]        // '\0'
+    s[1] = '\0';
+    s           // "m"
+
+As aspas duplas já põem o zero sozinhas. Quem monta o texto letra por letra
+é que precisa lembrar.
+
+Cortar um texto é só isto: pôr um zero no meio. O resto continua na memória,
+mas ninguém mais olha.
+
+Sem o zero, as funções seguem lendo o que houver depois, até achar um por
+acaso. Às vezes sai lixo na tela, às vezes o programa cai.
+
+Onde se erra: confundir '\0' com '0'. O primeiro é o byte zero. O segundo é
+o algarismo, que vale 48 na tabela, e não termina texto nenhum.

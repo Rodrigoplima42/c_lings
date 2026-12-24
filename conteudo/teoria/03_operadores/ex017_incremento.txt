@@ -1,0 +1,27 @@
+Toda expressão tem um valor
+
+Em C, até uma mudança tem um valor, que você pode guardar, devolver ou jogar
+fora. n-- muda o n e também vale alguma coisa:
+
+    int n = 5;
+    int a = n--;
+    a   // 5
+    n   // 4
+
+Sozinhos em uma linha, n-- e --n dão no mesmo, porque o valor é jogado fora.
+A diferença só aparece quando alguém o usa.
+
+O = também vale o que guardou, e por isso isto funciona:
+
+    int x, y;
+    x = y = 8;
+    x + y   // 16
+
+Esse estilo curto é uma marca do C. Hoje o compilador gera o mesmo código
+para os dois jeitos, então escolha o mais claro.
+
+Onde se erra: mudar a mesma variável duas vezes em uma conta só. O padrão
+não diz qual mudança vem antes, e o resultado varia de um compilador para
+outro.
+
+    a = n++ + n++;   // o gcc avisa

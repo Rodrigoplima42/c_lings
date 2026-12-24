@@ -1,0 +1,24 @@
+O tempo de vida de um nome
+
+Um bloco é tudo o que está entre chaves: o corpo de uma função, de um if, de
+um laço. A variável nasce na declaração e morre na chave que fecha. Depois,
+o espaço dela serve para outra coisa.
+
+    int x = 1;
+    {
+        int x = 2;
+        x++;
+    }
+    x   // 1
+
+O x de dentro é outra variável, com o mesmo nome, que esconde a de fora por
+um tempo.
+
+Quem está dentro enxerga o que está em volta. O contrário não vale.
+
+Declarar perto de onde se usa é um bom hábito, porque há menos código para
+ler até achar. No C antigo, todas ficavam no começo do bloco.
+
+Onde se erra: pôr o tipo na frente sem querer. Dentro de um bloco, isso não
+muda a variável de fora. Cria outra, que some em seguida, e o gcc não
+reclama.

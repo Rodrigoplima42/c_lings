@@ -1,0 +1,26 @@
+A saída no meio
+
+Um laço não precisa sair pelo alto. O break pula para depois dele, e a
+condição do alto pode até ser sempre verdadeira.
+
+    int n = 2;
+    while (true) {
+        if (91 % n == 0) {
+            break;
+        }
+        n++;
+    }
+    n   // 7
+
+O continue desiste só desta volta. No for, o passo ainda é dado. No while,
+vai direto para a condição.
+
+Os dois só alcançam o laço mais próximo. Para sair de dois de uma vez,
+ponha-os em uma função e use return.
+
+Um valor que marca o fim, como o 0 deste exercício, se chama sentinela. O C
+usa muito essa ideia, e os textos funcionam assim. A quantidade não é dita
+em lugar nenhum: quem lê para quando a encontra.
+
+Onde se erra: em um while, pôr o continue antes da linha que faz o laço
+andar. Ela é pulada, e o programa fica preso.

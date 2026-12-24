@@ -1,0 +1,24 @@
+O endereço continua lá
+
+O free não muda o seu ponteiro. Nem poderia: ele recebeu uma cópia do
+endereço. O ponteiro segue igual, só que aponta para algo que não é mais
+seu.
+
+O próximo malloc pode entregar aquele mesmo pedaço a outra parte do
+programa. A partir daí, as duas escrevem no mesmo lugar, cada uma achando
+que é a dona. Muitas falhas de segurança nascem assim.
+
+Um costume que ajuda é pôr NULL logo depois:
+
+    int *v = malloc(sizeof *v);
+    *v = 7;
+    free(v);
+    v = NULL;
+    v == NULL   // 1
+
+Assim, um uso por engano derruba o programa na hora, e um segundo free não
+faz mal.
+
+Onde se erra: ter duas variáveis com o mesmo endereço. Pôr NULL em uma não
+muda a outra. Decida quem é o dono daquela memória. Só ele devolve, e só
+depois que todos terminaram de usar.

@@ -1,0 +1,5 @@
+Falta uma linha antes do main.
+~
+Os outros exercícios têm essa linha. Ela não leva ponto e vírgula.
+~
+Escreva no alto: #include <stdio.h>

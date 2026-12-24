@@ -1,0 +1,24 @@
+A função que não pergunta
+
+A strcpy só recebe dois endereços. Ela não tem como saber quanto cabe no
+destino, e não pergunta. Copia até o zero, e o que passa do fim cai em cima
+do que estiver depois.
+
+Em 1988, um programa conhecido como verme de Morris parou milhares de
+computadores da internet. Uma das portas de entrada era esta: um texto
+grande demais, em um array pequeno.
+
+Quem garante o espaço é quem chama:
+
+    char s[6];
+    strcpy(s, "manga");
+    s           // "manga"
+    strlen(s)   // 5
+
+Sobrar lugar não faz mal. Faltar, faz.
+
+Quando o texto vem de fora, e o tamanho é surpresa, há a snprintf, que corta
+em vez de passar do fim. Ela vem daqui a pouco.
+
+Onde se erra: achar que a strncpy é a versão segura. Se o texto não couber,
+ela não põe o zero no fim. O problema só muda de lugar.

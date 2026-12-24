@@ -1,0 +1,5 @@
+O DEPURAR vale 0, mas existe, e é só isso que o #ifdef olha.
+~
+Use a forma que olha o valor.
+~
+Escreva: #if DEPURAR

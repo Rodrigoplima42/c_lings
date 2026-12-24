@@ -1,0 +1,5 @@
+O teste.h já inclui o string.h.
+~
+O destino vem primeiro, como em um =.
+~
+Escreva: memcpy(copia, original, sizeof copia);

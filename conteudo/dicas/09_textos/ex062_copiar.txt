@@ -1,0 +1,5 @@
+A palavra gato tem 4 letras. E o que mais?
+~
+O '\0' também ocupa uma posição.
+~
+Escreva: char animal[5];

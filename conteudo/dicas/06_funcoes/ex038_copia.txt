@@ -1,0 +1,5 @@
+A função muda só a cópia dela, que some no fim.
+~
+Troque o void por int e devolva a soma.
+~
+No main, guarde o resultado: saldo = depositar(saldo, 50);

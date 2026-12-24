@@ -1,0 +1,26 @@
+Dar voltas
+
+O resto aparece sempre que algo se repete em ciclos: horas, dias da semana,
+posições em uma roda.
+
+    (22 + 5) % 24   // 3
+    1984 % 10       // 4
+    1984 / 10       // 198
+
+Às 22 horas, mais 5, são 3 da manhã. E as outras duas, juntas, separam o
+último algarismo do resto do número, um truque que você vai usar mais
+adiante.
+
+A divisão e o resto são duas metades da mesma conta: uma diz quantas vezes
+cabe, e o outro, quanto sobrou. Com as duas, dá para reconstruir o número:
+
+    1984 / 10 * 10 + 1984 % 10   // 1984
+
+Só vale para inteiros. Com double, existe a fmod, do math.h.
+
+Onde se erra: nos negativos, a sobra sai com o sinal do primeiro número.
+
+    -7 % 3   // -1
+
+Por isso, para saber se um número é ímpar, veja se a sobra por 2 é diferente
+de 0, e não se é igual a 1.

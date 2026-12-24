@@ -1,0 +1,5 @@
+Acrescente um int n aos parâmetros da função.
+~
+O for vai de 0 até menor que n.
+~
+As chamadas ficam: somar(a, 5) e somar(b, 2)

@@ -1,0 +1,27 @@
+Ler primeiro, perguntar depois
+
+A feof não adivinha. Ela conta o que aconteceu na última leitura: alguém já
+tentou passar do fim? Depois de ler o último pedaço, ainda não.
+
+    FILE *f = fopen("oi.txt", "w+");
+    fputs("oi", f);
+    rewind(f);
+    fgetc(f)       // 111
+    fgetc(f)       // 105
+    feof(f)        // 0
+    fgetc(f)       // -1
+    feof(f) != 0   // 1
+    fclose(f);
+
+As duas letras já tinham sido lidas, e a feof ainda dizia que não. Só mudou
+depois da leitura que falhou.
+
+Por isso, em C, quem controla o laço é a própria leitura. Cada função tem um
+jeito de dizer que não veio nada: NULL, EOF ou uma quantidade menor.
+
+A feof serve depois do laço, para saber por que ele parou: se foi o fim ou
+um erro.
+
+Onde se erra: usar o array quando a leitura falhou. No fim do arquivo, a
+fgets não mexe nele, e a linha anterior continua lá, pronta para ser contada
+de novo.

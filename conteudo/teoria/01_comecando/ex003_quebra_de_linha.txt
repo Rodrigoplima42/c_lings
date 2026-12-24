@@ -1,0 +1,23 @@
+O que a barra quer dizer
+
+O printf escreve exatamente o que está no texto, e nada mais. A barra
+invertida avisa que o próximo caractere é especial: \n pula de linha, \t é
+uma tabulação, \" é uma aspa e \\ é a própria barra.
+
+    printf("disse \"oi\"\n");   // disse "oi"
+    strlen("a\n")               // 2
+
+No arquivo são duas teclas, mas na memória \n é um caractere só.
+
+Dois textos lado a lado, sem nada entre eles, viram um. Serve para quebrar
+um texto comprido:
+
+    printf("primeira\n"
+           "segunda\n");
+
+    // primeira
+    // segunda
+
+Onde se erra: esquecer que o \n também apressa o texto. O terminal costuma
+segurar a linha até ela acabar. Sem ele, uma mensagem pode aparecer
+atrasada, ou nem aparecer, se o programa cair antes.

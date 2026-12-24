@@ -1,0 +1,5 @@
+O a + b é int, e o 2 também.
+~
+Basta um dos lados da divisão deixar de ser int.
+~
+Escreva: return (a + b) / 2.0;

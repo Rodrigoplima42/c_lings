@@ -1,0 +1,5 @@
+O problema não é a linha que muda a letra, e sim como o nome foi criado.
+~
+Troque o ponteiro por um array.
+~
+Escreva: char nome[] = "ana";

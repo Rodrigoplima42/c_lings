@@ -1,0 +1,24 @@
+Zerada de fábrica
+
+O malloc entrega a memória como ela estava, com restos de outro uso. O
+calloc entrega tudo em zero, e recebe dois números: a quantidade e o tamanho
+de cada item.
+
+    double *v = calloc(1000, sizeof *v);
+    v[999]   // 0
+    free(v);
+
+Os dois números separados não são enfeite. A multiplicação pode estourar, e
+o calloc confere: se não couber, devolve NULL. No malloc quem multiplica é
+você, e uma conta estourada pede um bloco bem menor do que o esperado, ou
+até de 0 bytes:
+
+    size_t n = (size_t)1 << 62;
+    n * 8   // 0
+
+Um zero serve para quase tudo: é 0 em um int, 0.0 em um double, false em um
+bool e, na prática, NULL em um ponteiro.
+
+Onde se erra: não ver a diferença entre preencher e somar. Se você vai
+guardar um valor em cada lugar, o malloc basta. Se vai somar ao que já está
+lá, como em um contador, o começo precisa ser zero.

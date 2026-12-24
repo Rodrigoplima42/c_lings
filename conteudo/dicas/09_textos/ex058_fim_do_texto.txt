@@ -1,0 +1,5 @@
+O array tem 3 posições, e só duas receberam um valor. Na outra há lixo.
+~
+Um texto de 2 letras ocupa 3 posições: a última é do '\0'.
+~
+Escreva: oi[2] = '\0';

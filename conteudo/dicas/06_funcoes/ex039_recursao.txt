@@ -1,0 +1,5 @@
+Falta o caso em que ela não chama a si mesma.
+~
+O menor de todos é o fatorial de 0.
+~
+No começo: if (n == 0) { return 1; }

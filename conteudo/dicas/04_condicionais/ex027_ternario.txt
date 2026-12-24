@@ -1,0 +1,5 @@
+A condição é a > b.
+~
+Se for verdade, o valor é a. Se não, é b.
+~
+Escreva: return a > b ? a : b;

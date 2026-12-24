@@ -1,0 +1,5 @@
+menor é um endereço. O valor que está nele é *menor.
+~
+A primeira linha fica: *menor = v[0];
+~
+Ponha o * em todos os usos de menor e de maior dentro da função.

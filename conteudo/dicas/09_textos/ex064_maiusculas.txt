@@ -1,0 +1,6 @@
+Inclua o ctype.h no alto do arquivo.
+~
+O resultado precisa ser guardado de volta na mesma posição.
+~
+Escreva: texto[i] = toupper((unsigned char)texto[i]);
+O unsigned char evita um erro com letras acentuadas.

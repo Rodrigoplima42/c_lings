@@ -1,0 +1,25 @@
+A primeira porta que abre
+
+Uma sequência de else if é testada de cima para baixo. No primeiro sim, o
+bloco roda, e o resto é pulado. Chegar à segunda pergunta já diz que a
+primeira deu não.
+
+    int hora = 14;
+    const char *parte;
+    if (hora < 12) {
+        parte = "manhã";
+    } else if (hora < 18) {
+        parte = "tarde";
+    } else {
+        parte = "noite";
+    }
+    parte   // "tarde"
+
+Não foi preciso escrever hora >= 12 && hora < 18.
+
+O C nem tem um comando else if. É um else cujo corpo é outro if, escrito na
+mesma linha. O else do fim é opcional, e pega tudo o que sobrou.
+
+Onde se erra: pôr a pergunta mais larga em cima. Ela engole os casos das
+outras. O código é válido, então ninguém avisa. Confira com um valor de cada
+faixa, seguindo as perguntas com o dedo.

@@ -1,0 +1,5 @@
+A cada volta, some o i ao que já havia.
+~
+soma += i é o mesmo que soma = soma + i.
+~
+O for é: for (int i = 1; i <= n; i++)

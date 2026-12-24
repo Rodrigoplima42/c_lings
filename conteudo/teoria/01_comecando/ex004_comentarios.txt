@@ -1,0 +1,21 @@
+Onde um comentário acaba
+
+O compilador troca cada comentário por um espaço. Ele não chega ao programa
+e não o deixa mais lento.
+
+A forma com asterisco é a original. A de duas barras só entrou no padrão em
+1999, vinda do C++, e por isso muito código antigo só usa a primeira. Ela
+cabe até no meio de uma conta:
+
+    int total = 10 /* reais */ + 5;
+    total   // 15
+
+O gcc não conta quantos foram abertos. Ele procura o primeiro */ e acaba
+ali, sem ligar para outro /* no caminho. Um não se encaixa dentro do outro.
+
+O melhor comentário conta o porquê. O que a linha faz, ela mesma já diz.
+
+Onde se erra: desligar um pedaço de código com /* e */ quando ele já tem um
+comentário assim dentro. O de dentro fecha tudo, e o resto volta a valer.
+Para isso, ponha duas barras em cada linha. Muitos editores fazem com Ctrl +
+/.

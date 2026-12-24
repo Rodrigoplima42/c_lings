@@ -1,0 +1,5 @@
+O bloco com o n = -n não depende de condição nenhuma.
+~
+Olhe bem o fim da linha do if.
+~
+Tire o ponto e vírgula depois do parêntese.

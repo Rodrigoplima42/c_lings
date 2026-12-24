@@ -1,0 +1,5 @@
+Nenhum dos números do inverno é maior que 0.
+~
+Comece com um dos valores do próprio array.
+~
+Escreva: int achado = v[0];

@@ -1,0 +1,26 @@
+Duas declarações parecidas
+
+Um texto entre aspas é gravado dentro do próprio programa, em uma parte que
+o sistema marca como só de leitura. Um ponteiro guarda o endereço dele. Um
+array ganha uma cópia, que é sua.
+
+    const char *a = "sol";
+    char b[] = "sol";
+    sizeof a   // 8
+    sizeof b   // 4
+    b[0] = 'g';
+    b          // "gol"
+
+O primeiro sizeof mede um endereço. O segundo, 3 letras e o zero.
+
+O C aceita um char * sem const para um texto fixo por razões históricas: o
+const só chegou à linguagem depois. Se você escrever const char *, o engano
+aparece antes de rodar:
+
+    a[0] = 'x';   // não compila
+
+O ponteiro tem a sua vantagem: ele pode passar a apontar para outro texto, e
+um array não pode.
+
+Onde se erra: achar que o programa caiu por acaso. Uma queda ao mudar uma
+letra quase sempre é isto: o texto não era seu.

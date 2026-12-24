@@ -1,0 +1,5 @@
+Quando o arquivo é lido, o texto ainda não chegou lá.
+~
+São dois fopen e um fclose só.
+~
+Logo depois do fprintf: fclose(lista);

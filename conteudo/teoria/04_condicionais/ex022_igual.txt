@@ -1,0 +1,25 @@
+Por que o C aceita
+
+Guardar é uma expressão, e vale o que foi guardado. O if aceita qualquer
+número, e 0 é falso. Juntando as duas regras, um = dentro do if é C válido:
+
+    int x = 3;
+    if ((x = 0)) {
+        printf("entrou");
+    }
+    x   // 0
+
+O bloco nunca roda e, pior, o x mudou. Repare nos dois pares de parênteses:
+é o jeito de dizer ao gcc "foi de propósito".
+
+Às vezes é mesmo. Mais adiante você verá laços que leem um valor e já o
+conferem, tudo na mesma linha.
+
+Um const ajuda a se defender. Se a variável não pode mudar, o = por engano
+nem compila:
+
+    const int senha = 1234;
+    if (senha = 0) {}   // não compila
+
+Onde se erra: obedecer à mensagem, que sugere parênteses. Ela supõe que você
+quis guardar. Se a ideia era comparar, os parênteses só escondem o erro.

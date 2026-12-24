@@ -1,0 +1,24 @@
+Um endereço como resposta
+
+A strchr não devolve uma posição, e sim o endereço da letra, dentro do
+próprio texto. Como um texto vai de um endereço até o zero, essa resposta já
+é um texto: tudo o que vem dali para a frente.
+
+    const char *caminho = "fotos/praia.png";
+    const char *barra = strchr(caminho, '/');
+    barra             // "/praia.png"
+    barra - caminho   // 5
+
+A subtração dá a posição. Nada foi copiado: são os mesmos bytes, vistos de
+outro ponto.
+
+Ela tem parentes. A strrchr procura a última vez, e a strstr procura um
+texto dentro do outro:
+
+    strstr("banana", "nan")   // "nana"
+
+Quando não acham, todas devolvem NULL, que não é um texto vazio. Não dá para
+mostrá-lo nem fazer contas com ele.
+
+Onde se erra: usar a resposta direto, sem conferir. O programa funciona em
+todos os testes em que a letra existe, e cai no primeiro em que não existe.

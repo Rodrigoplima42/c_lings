@@ -1,0 +1,5 @@
+Na última volta, a fgets não lê nada, e a linha continua com o 30 de antes.
+~
+Leia na própria condição do while, e tire a feof.
+~
+Escreva: while (fgets(linha, sizeof linha, arquivo) != NULL)

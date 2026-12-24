@@ -1,0 +1,25 @@
+Do arquivo ao programa
+
+O C é traduzido antes de rodar. O gcc lê o arquivo inteiro, confere e cria
+um programa que o processador roda direto. A linguagem nasceu em 1972, para
+escrever o Unix, e até hoje o Linux e várias outras linguagens são feitos
+nela.
+
+    printf("sol\nmar\n");
+
+    // sol
+    // mar
+
+O main é por onde tudo começa. O void entre os parênteses diz que ele não
+recebe nada.
+
+Para o C, as quebras de linha do código são só espaço. Uma instrução pode
+ocupar várias linhas, e uma linha pode ter várias instruções. Quem marca o
+fim de cada uma é a pontuação.
+
+O gcc fala em inglês, mas a tecla d explica em português o erro que
+apareceu.
+
+Onde se erra: olhar só para a linha apontada. "Expected X before Y" quer
+dizer que o Y chegou cedo demais. O que falta está logo antes dele, às vezes
+no fim da linha de cima.

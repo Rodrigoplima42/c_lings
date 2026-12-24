@@ -1,0 +1,27 @@
+As partes do for
+
+O começo roda uma vez. Depois vem o ciclo: confere a condição, roda o corpo,
+dá o passo e confere de novo.
+
+    int potencia = 1;
+    for (int i = 0; i < 10; i++) {
+        potencia *= 2;
+    }
+    potencia   // 1024
+
+Quem acumula nasce fora do laço, com um valor que não atrapalha a conta: 1
+para multiplicar, 0 para somar.
+
+O passo não precisa ser de um em um:
+
+    for (int i = 20; i > 0; i -= 6) {
+        printf("%d ", i);
+    }
+
+    // 20 14 8 2
+
+Qualquer das partes pode ficar vazia. Um for (;;) não acaba sozinho, e
+aparece em servidores e jogos.
+
+Onde se erra: declarar o acumulador dentro do laço. Ele nasceria de novo a
+cada volta, e só a última contaria.

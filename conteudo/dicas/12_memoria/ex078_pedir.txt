@@ -1,0 +1,5 @@
+Foram pedidos 5 bytes, e um int sozinho já ocupa 4.
+~
+Multiplique a quantidade pelo tamanho de cada item.
+~
+Escreva: int *v = malloc(n * sizeof *v);

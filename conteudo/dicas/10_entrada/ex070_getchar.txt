@@ -1,0 +1,5 @@
+Declare int c; e leia dentro da condição do while.
+~
+A condição é: (c = getchar()) != EOF. Os parênteses em volta do = são necessários.
+~
+Dentro do laço: if (c == '\n') { linhas++; }

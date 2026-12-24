@@ -1,0 +1,5 @@
+Depois da letra da posição 0, o i vira um número enorme.
+~
+Troque a linha inteira do for por um while.
+~
+Escreva: while (i-- > 0) {

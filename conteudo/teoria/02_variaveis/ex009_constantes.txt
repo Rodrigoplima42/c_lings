@@ -1,0 +1,18 @@
+Só para leitura
+
+const diz ao compilador: não deixe ninguém mudar isto por este nome. A
+conferência acontece antes de rodar, e não custa nada ao programa.
+
+    const double PI = 3.14159;
+    PI * 2    // 6.28318
+    PI = 3;   // não compila
+
+Para quem lê, é uma informação: aquele valor é o mesmo até o fim. Não é
+preciso procurar no resto do código se alguém mexeu.
+
+Em C, ao contrário do C++, um const ainda é uma variável, que só não muda.
+Em lugares que exigem um valor conhecido pelo compilador, como um case de
+switch, ele não serve. Ali se usam #define e enum, que vêm mais adiante.
+
+Onde se erra: tirar o const para o erro sumir. "Read-only" é ele fazendo o
+trabalho. A pergunta certa é: se este valor não deve mudar, qual deveria?

@@ -1,0 +1,5 @@
+O resultado do realloc não é guardado em lugar nenhum.
+~
+Guarde-o no próprio v, que vai junto para o endereço novo.
+~
+Escreva: v = realloc(v, 3 * sizeof *v);

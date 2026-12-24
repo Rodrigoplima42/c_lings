@@ -1,0 +1,26 @@
+Tudo entra por cópia
+
+Em uma chamada, o C calcula cada argumento e copia o valor para o parâmetro,
+que é uma variável nova. A função mexe na cópia, e a cópia some no fim.
+
+    int dobro(int n) {
+        n = n * 2;
+        return n;
+    }
+
+    int x = 10;
+    dobro(x)   // 20
+    x          // 10
+
+Isso também protege: uma função não muda uma variável comum pelas suas
+costas.
+
+Quem quer o resultado precisa guardá-lo. Chamar e não guardar é como fazer a
+conta e rasgar o papel, e o C não reclama.
+
+Dá para uma função mudar a variável de quem chamou, se ela receber o
+endereço. Isso fica para a parte dos ponteiros.
+
+Onde se erra: achar que o mesmo nome liga as duas variáveis. O saldo do main
+e o saldo da função são dois lugares diferentes da memória. Os nomes são
+iguais por coincidência.

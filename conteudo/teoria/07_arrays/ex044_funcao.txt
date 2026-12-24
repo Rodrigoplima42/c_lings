@@ -1,0 +1,24 @@
+O array vira um endereço
+
+Em quase toda expressão, o nome de um array vira o endereço do primeiro
+item. É o que acontece em uma chamada: nada é copiado, só vai o endereço.
+Por isso é rápido com dez itens ou com dez milhões.
+
+O preço é perder o tamanho. Um parâmetro escrito int v[] é, de verdade, int
+*v. Os colchetes ali são só um lembrete para quem lê.
+
+    void dobrar(int *v, int quantos) {
+        for (int i = 0; i < quantos; i++) v[i] *= 2;
+    }
+
+    int a[] = {1, 2, 3};
+    dobrar(a, 3);
+    a[2]   // 6
+
+O original mudou, porque a função recebeu o endereço dele, e não uma cópia.
+
+Repare na biblioteca: quase toda função que recebe um array recebe também um
+número.
+
+Onde se erra: passar a quantidade errada. A função acredita e passa do fim.
+Quem chama ainda tem o array de verdade, e ali o sizeof faz a conta certa.

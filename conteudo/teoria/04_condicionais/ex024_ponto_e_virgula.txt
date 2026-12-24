@@ -1,0 +1,22 @@
+A instrução vazia
+
+Um ponto e vírgula sozinho é uma instrução que não faz nada. O C a permite
+porque às vezes ela serve, como em um laço em que todo o trabalho está na
+primeira linha:
+
+    int n;
+    for (n = 1; n * n < 50; n++)
+        ;
+    n   // 8
+
+Este procura o primeiro número cujo quadrado chega a 50. O costume é pôr o
+ponto e vírgula sozinho na linha de baixo, para mostrar que é de propósito.
+
+Depois de um if, ela quase nunca faz sentido. O bloco que vem em seguida
+fica solto: é só um par de chaves, que roda sempre.
+
+Em um while é pior. Se nada muda a condição, o programa fica preso ali para
+sempre, sem fazer coisa nenhuma.
+
+Onde se erra: no hábito de fechar toda linha com ponto e vírgula. Ele fecha
+instruções, e a linha do if ainda não é uma inteira. Falta o corpo.

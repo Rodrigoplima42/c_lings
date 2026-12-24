@@ -1,0 +1,5 @@
+Deu 24: são 6 números de 4 bytes cada.
+~
+Divida pelo tamanho de um deles.
+~
+Escreva: sizeof primos / sizeof primos[0]

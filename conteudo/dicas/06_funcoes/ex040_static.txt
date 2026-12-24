@@ -1,0 +1,5 @@
+A cada chamada, o vezes volta a 0.
+~
+Uma palavra antes do tipo resolve.
+~
+Escreva: static int vezes = 0;

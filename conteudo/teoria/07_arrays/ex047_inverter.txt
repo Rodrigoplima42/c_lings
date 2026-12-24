@@ -1,0 +1,23 @@
+Três copos
+
+Trocar dois valores é como trocar o conteúdo de dois copos: sem um terceiro,
+um dos líquidos se perde. Cada = apaga o que havia antes, e não há como
+voltar.
+
+    int a = 1, b = 2;
+    a = b;
+    b = a;
+    a   // 2
+    b   // 2
+
+O 1 sumiu já na segunda linha.
+
+O laço do exercício vai só até a metade porque cada volta arruma duas pontas
+de uma vez. Se fosse até o fim, trocaria tudo de novo, e o array voltaria a
+ser o que era. Com quantidade ímpar, o do meio fica onde está.
+
+A posição espelhada de i é n - 1 - i. Com 5 itens, a 0 combina com a 4, e a
+1, com a 3.
+
+Onde se erra: na ordem das três linhas. A variável a mais precisa guardar
+justamente o valor que a linha seguinte vai apagar.

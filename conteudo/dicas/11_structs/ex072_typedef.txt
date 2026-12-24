@@ -1,0 +1,5 @@
+O C conhece struct Ponto, mas ainda não conhece Ponto.
+~
+Comece a definição com typedef struct {
+~
+O apelido vem depois da chave que fecha: } Ponto;

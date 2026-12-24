@@ -1,0 +1,23 @@
+Endereços e letras
+
+Em uma expressão, um texto vale o endereço da primeira letra. Então o ==
+pergunta "é o mesmo lugar?", e não "são as mesmas letras?".
+
+A strcmp anda pelos dois juntos até achar uma diferença, e a resposta diz a
+ordem:
+
+    strcmp("sol", "sol")       // 0
+    strcmp("ana", "bia") < 0   // 1
+    strcmp("bia", "ana") > 0   // 1
+
+Negativo quer dizer que o primeiro vem antes. Positivo, que vem depois.
+Pense em uma subtração: se a diferença é zero, são iguais.
+
+A ordem é a da tabela de caracteres. Nela, todas as maiúsculas vêm antes das
+minúsculas:
+
+    strcmp("Zebra", "abelha") < 0   // 1
+
+Onde se erra: usar a resposta direto em um if. Parece dizer "se forem
+iguais", e é o contrário, porque 0 é falso. Deixe sempre a comparação com o
+0 à vista.

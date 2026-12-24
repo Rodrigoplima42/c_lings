@@ -1,0 +1,22 @@
+O segundo lado pode nem rodar
+
+Com &&, se o primeiro lado é falso, o segundo não é calculado. Com ||, o
+mesmo acontece se o primeiro é verdadeiro. Isso é garantido, e o C se apoia
+nisso o tempo todo:
+
+    int partes = 0;
+    partes != 0 && 10 / partes > 1   // 0
+
+A divisão por zero, que derrubaria o programa, não chegou a acontecer. Mais
+adiante, é assim que se confere um ponteiro antes de usá-lo.
+
+O resultado é sempre o int 1 ou 0.
+
+É por isso que 0 < x < 10 não funciona. Ele vira (0 < x) < 10. A primeira
+parte dá 1 ou 0, e os dois são menores que 10. A resposta é sempre sim.
+
+Existem também & e |, com um símbolo só. Eles mexem em bits, e sempre
+calculam os dois lados.
+
+Onde se erra: ler a condição em voz alta e escrever o que soou bem. Teste
+com um valor de cada região: um abaixo, um dentro e um acima.

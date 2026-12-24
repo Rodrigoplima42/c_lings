@@ -1,0 +1,25 @@
+Perguntas sobre um caractere
+
+As funções do ctype.h poupam você de decorar a tabela. Cada uma recebe um
+caractere e responde:
+
+    toupper('b')         // 66
+    isdigit('7') != 0    // 1
+    isspace('\t') != 0   // 1
+    isalpha('3')         // 0
+
+Elas trabalham com int, e por isso veio 66, que é o 'B'. Guardado em um
+char, ele volta a ser letra.
+
+As perguntas devolvem 0 para não e qualquer outro valor para sim, que nem
+sempre é 1. Por isso, compare com 0, e nunca com 1.
+
+O alfabeto delas é o inglês. Um ã são dois bytes, e nenhum dos dois é letra
+para elas.
+
+Onde se erra: entregar um char negativo. Em um PC, os bytes dos acentos são
+negativos, e essas funções não aceitam isso. A conversão resolve:
+
+    char c = '\xE3';
+    c < 0              // 1
+    (unsigned char)c   // 227

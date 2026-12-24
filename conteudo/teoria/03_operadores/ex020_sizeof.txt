@@ -1,0 +1,23 @@
+Medir em vez de decorar
+
+O sizeof não é uma função, e sim um operador, resolvido pelo compilador. Com
+um tipo, leva parênteses. Com uma variável, não precisa.
+
+    int v[10];
+    sizeof v       // 40
+    sizeof(char)   // 1
+    sizeof 'a'     // 4
+
+O último é uma curiosidade: em C, 'a' é um int. No C++, é um char.
+
+Um ponteiro tem 8 bytes em um computador de 64 bits e 4 em um de 32. Quem
+escreve o tamanho na mão cria um programa que só funciona na própria
+máquina.
+
+O resultado é um size_t, o tipo dos tamanhos. Ele não tem sinal, e é grande
+o bastante para medir qualquer coisa na memória.
+
+Onde se erra: comparar um size_t com um número negativo. O negativo é
+convertido para um tipo sem sinal e vira um número enorme:
+
+    -1 < sizeof(int)   // 0

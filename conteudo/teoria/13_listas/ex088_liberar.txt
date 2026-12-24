@@ -1,0 +1,27 @@
+Um passo à frente
+
+Depois do free, nem ler um campo é permitido. Só que o endereço do próximo
+está justamente ali. É como tirar as tábuas de uma ponte enquanto se anda:
+primeiro o pé na seguinte, depois a tábua de trás.
+
+O problema é o mesmo em uma árvore, em que cada nó tem dois próximos. Ali a
+recursão cai bem, porque os filhos vão antes:
+
+    typedef struct Galho {
+        struct Galho *esquerda, *direita;
+    } Galho;
+
+    int derrubar(Galho *g) {
+        if (g == NULL) return 0;
+        int filhos = derrubar(g->esquerda) + derrubar(g->direita);
+        free(g);
+        return filhos + 1;
+    }
+
+    Galho *raiz = calloc(1, sizeof *raiz);
+    raiz->direita = calloc(1, sizeof *raiz);
+    derrubar(raiz)   // 2
+
+Onde se erra: confiar porque deu certo. O free pode deixar os dados como
+estavam ou escrever anotações dele por cima, e isso muda de um sistema para
+outro. O laço errado pode funcionar em um computador e cair no seguinte.

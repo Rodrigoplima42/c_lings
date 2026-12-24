@@ -1,0 +1,21 @@
+De quem eram esses bytes
+
+Um programa usa os mesmos pedaços da memória muitas vezes. Quando uma função
+acaba, o espaço dela passa para a próxima, sem limpeza. A sua variável nasce
+com o que sobrou ali.
+
+O C não limpa porque isso custa, e ele prefere que você decida.
+
+Nem todas são assim. As variáveis criadas fora das funções e as marcadas com
+static, que você verá mais adiante, ficam em uma área que já começa zerada:
+
+    static int contador;
+    contador   // 0
+
+O pior do lixo é que às vezes ele é 0. O programa dá certo por sorte, e
+quebra no dia em que a sorte muda. Aqui, o c_lings enche a memória de
+propósito com um valor que se nota.
+
+Onde se erra: rodar, ver o resultado certo e concluir que o código está
+certo. Em C, isso não basta. Dê um valor já na declaração, mesmo que pareça
+desnecessário.

@@ -1,0 +1,27 @@
+Texto no lugar de valores
+
+Uma função recebe valores já calculados. Uma macro recebe texto e o cola.
+Quem faz a conta é o compilador, depois, com a ordem normal dos operadores.
+
+    #define SOMA(a, b) a + b
+
+    SOMA(1, 2) * 10   // 21
+
+Virou 1 + 2 * 10. Parênteses em volta do todo dariam 30.
+
+Há um problema que eles não resolvem. Se um parâmetro aparece duas vezes, o
+argumento pode ser calculado duas vezes:
+
+    #define MAIOR(a, b) ((a) > (b) ? (a) : (b))
+
+    int i = 5;
+    MAIOR(i++, 3)   // 6
+    i               // 7
+
+O i devia ter andado um passo, e andou dois.
+
+Por isso, hoje se prefere uma função pequena. O compilador sabe colar o
+corpo dela no lugar da chamada, e a velocidade é a mesma.
+
+Onde se erra: deixar um espaço entre o nome e o parêntese. A macro perde os
+parâmetros, e o ( vira parte do texto que é colado.

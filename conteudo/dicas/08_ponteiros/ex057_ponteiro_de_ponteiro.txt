@@ -1,0 +1,5 @@
+Do jeito que está, só a cópia do ponteiro anda.
+~
+O parâmetro vira const char **texto, e a chamada, pular_espacos(&texto).
+~
+Agora, *texto é o ponteiro, e **texto é o caractere. Quem anda é o ponteiro: (*texto)++

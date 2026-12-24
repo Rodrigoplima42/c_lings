@@ -1,0 +1,5 @@
+O p precisa receber o endereço, e não o valor.
+~
+E, para mudar o que está nesse endereço, use *p.
+~
+As duas linhas ficam: int *p = &idade; e *p = 31;

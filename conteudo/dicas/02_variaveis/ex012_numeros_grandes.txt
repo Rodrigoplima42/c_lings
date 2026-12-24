@@ -1,0 +1,5 @@
+Troque o tipo da variável. O printf vai reclamar em seguida.
+~
+O código do long long tem duas letras l: %lld
+~
+Escreva: long long populacao = 8200000000;

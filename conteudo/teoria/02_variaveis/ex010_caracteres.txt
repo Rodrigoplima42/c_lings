@@ -1,0 +1,24 @@
+A tabela das letras
+
+O computador só guarda números. Uma tabela, a ASCII, combinou qual número é
+qual caractere, e pôs as letras em sequência. É por isso que fazer contas
+anda pelo alfabeto.
+
+    'A'         // 65
+    'a' - 'A'   // 32
+    'z' - 'a'   // 25
+
+A última é um truque útil: descontar o 'a' dá a posição da letra, de 0 a 25.
+
+    char c = 100;
+    c   // 'd'
+
+O valor é o mesmo. O printf mostra 100 com %d, e a letra d com %c.
+
+A tabela original só tem o inglês. Hoje, um ã ocupa 2 bytes, e não cabe em
+um char.
+
+Onde se erra: confundir '3' com 3. O caractere '3' é o número 51. Como os
+algarismos também estão em sequência, basta descontar o '0':
+
+    '3' - '0'   // 3

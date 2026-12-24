@@ -1,0 +1,5 @@
+Depois de guardar "sábado", o que acontece?
+~
+Compare o case 7 com o case 6.
+~
+Falta um break; no fim do case 7.

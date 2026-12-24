@@ -1,0 +1,22 @@
+Um número para o sistema
+
+Quando um programa acaba, ele deixa um número para quem o chamou. No
+terminal, echo $? mostra o último. É por ele que o && do shell decide se
+roda o comando seguinte, e que o make sabe se deve parar.
+
+Zero é sucesso porque só há um jeito de dar certo, e muitos de dar errado.
+Cada programa escolhe o que os outros números querem dizer. O grep, por
+exemplo, usa o 1 para "não achei nada".
+
+O stdlib.h dá nome a dois deles:
+
+    EXIT_SUCCESS   // 0
+    EXIT_FAILURE   // 1
+
+A função exit encerra o programa de qualquer lugar, com o número que você
+der.
+
+Só chegam ao sistema números de 0 a 255. Um 256 dá a volta e chega como 0.
+
+Onde se erra: confundir com o if, que é o contrário. Para o sistema, 0 é
+bom. Dentro do C, 0 é falso.

@@ -1,0 +1,21 @@
+Uma fila de linhas
+
+Uma matriz é um array de arrays. Na memória não existe tabela: as linhas
+ficam uma depois da outra, em fila.
+
+    int m[2][3] = {{1, 2, 3}, {4, 5, 6}};
+    m[1][0]       // 4
+    sizeof m      // 24
+    sizeof m[0]   // 12
+
+Para chegar a m[1][0], o C pula uma linha inteira, de 3 itens. Por isso uma
+função que recebe a matriz precisa saber quantas colunas há. A quantidade de
+linhas não entra na conta.
+
+Em tabelas grandes, percorrer linha por linha é bem mais rápido que coluna
+por coluna, porque o processador busca a memória em pedaços vizinhos.
+
+Onde se erra: inverter os índices. Uma coluna que não existe costuma cair na
+linha seguinte, e vem um número errado, sem aviso. Em uma tabela quadrada, o
+resultado só sai trocado. Leia sempre "linha, coluna", como em um cinema:
+fila, cadeira.

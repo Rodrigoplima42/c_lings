@@ -1,0 +1,26 @@
+Laços em camadas
+
+O laço de dentro é só o corpo do de fora. A cada volta de fora, ele recomeça
+e vai até o fim.
+
+    for (int a = 2; a <= 3; a++) {
+        for (int b = 1; b <= 4; b++) {
+            printf("%3d", a * b);
+        }
+        printf("\n");
+    }
+
+    //   2  4  6  8
+    //   3  6  9 12
+
+O %3d reserva 3 espaços, para as colunas ficarem alinhadas.
+
+O de dentro enxerga a variável do de fora, e a condição dele pode depender
+dela. Aí cada volta de fora tem um tamanho diferente.
+
+As voltas se multiplicam: dois laços de mil são um milhão. É a primeira
+coisa a olhar quando um programa demora.
+
+Onde se erra: usar a mesma letra nos dois. O i de dentro esconde o de fora,
+e tudo compila. Nomes que dizem o que são, como linha e coluna, evitam a
+confusão.

@@ -1,0 +1,25 @@
+Uma regra sem fiscal
+
+O padrão do C chama isso de comportamento indefinido: ele não diz o que
+acontece, e vale qualquer coisa. Em geral o programa segue em frente com um
+número absurdo.
+
+O motivo é velocidade. O compilador supõe que você nunca faz isso, e corta
+as conferências. Às vezes ele apaga até um if que você escreveu para se
+proteger do estouro.
+
+O tipo da conta vem dos dois lados. Um número com LL já nasce long long, e
+puxa o outro:
+
+    1000000LL * 1000000   // 1000000000000
+
+Nos tipos sem sinal a conta é definida. Ela dá a volta:
+
+    UINT_MAX + 1   // 0
+
+Em 1996, o foguete Ariane 5 se perdeu menos de um minuto depois de subir,
+porque um número não coube em 16 bits. O código não era em C, mas o engano
+era este.
+
+Onde se erra: converter o resultado, e não um dos lados. Em (long long)(a *
+b), a conta já foi feita em int.

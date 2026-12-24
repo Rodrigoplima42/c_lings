@@ -1,0 +1,22 @@
+A memória que você administra
+
+A pilha é automática, e some com a função. O heap é o contrário: você pede,
+e a memória fica até você devolver. Ele serve quando o tamanho só se
+descobre com o programa rodando, ou quando algo precisa durar mais que a
+função.
+
+    double *v = malloc(3 * sizeof *v);
+    v[2] = 1.5;
+    v[2]        // 1.5
+    sizeof *v   // 8
+    free(v);
+
+O malloc não sabe o que você vai guardar. Ele recebe uma quantidade de bytes
+e devolve um void *, um endereço sem tipo, que serve em qualquer ponteiro.
+
+O sizeof *v só olha o tipo, sem ler nada da memória. Se um dia o v mudar de
+tipo, a conta se ajusta sozinha.
+
+Onde se erra: pedir itens em vez de bytes. O malloc costuma entregar um
+pouco a mais, então o programa pode até funcionar por um tempo. Com char os
+dois números são iguais, e o engano se esconde até o tipo mudar.

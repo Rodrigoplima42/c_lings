@@ -1,0 +1,27 @@
+A planta e as casas
+
+Um struct descreve um tipo novo. A definição não reserva memória: é a
+planta. Cada variável é uma casa, com os campos na ordem em que foram
+escritos.
+
+    struct Musica {
+        char nome[20];
+        int segundos;
+    };
+
+    struct Musica m = {"Asa Branca", 180};
+    struct Musica copia = m;
+    copia.segundos = 200;
+    m.segundos   // 180
+    copia.nome   // "Asa Branca"
+    sizeof m     // 24
+
+O = copia a casa inteira, inclusive o array de dentro. É curioso, porque um
+array sozinho não pode ser copiado assim.
+
+O tamanho nem sempre é a soma dos campos. O compilador pode deixar espaços
+vazios, para cada um começar em um endereço que o processador lê melhor.
+
+Onde se erra: ler "has no member named" e mexer só na linha apontada. Ela
+pede algo que a planta não tem. Ou o nome está diferente, ou é a planta que
+está incompleta.

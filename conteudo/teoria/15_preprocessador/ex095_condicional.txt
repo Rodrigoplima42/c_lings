@@ -1,0 +1,27 @@
+Escolher o que será compilado
+
+Um if comum decide com o programa rodando. Um #if decide antes, e o que fica
+de fora nem chega ao compilador. Não ocupa espaço, não gasta tempo e nem
+precisa ser C:
+
+    #define VERSAO 3
+    #if VERSAO >= 3
+    int cor = 7;
+    #else
+    nada disto chega ao compilador
+    #endif
+    cor   // 7
+
+É assim que o mesmo código serve para sistemas diferentes: o gcc já traz
+alguns nomes definidos, como __linux__.
+
+Os arquivos .h usam a mesma ideia para não entrar duas vezes no mesmo
+programa.
+
+Dá também para definir um nome na hora de compilar, sem tocar no arquivo:
+gcc -DVERSAO=4 programa.c.
+
+Onde se erra: confundir existir com valer. Um nome definido como 0 existe.
+Quem pergunta se ele existe recebe um sim, e quem pergunta quanto ele vale
+recebe um não. Para ligar e desligar com 1 e 0, a pergunta precisa ser a
+segunda.

@@ -1,0 +1,21 @@
+Um aviso para o compilador
+
+O gcc lê o arquivo uma vez, de cima para baixo. Ao chegar a uma chamada, ele
+precisa saber o que a função recebe e o que devolve, para conferir os
+valores. O corpo pode vir depois, ou até em outro arquivo.
+
+    double metade(double x);
+    void saudar(void);
+
+É isso que há dentro de um .h: protótipos. O corpo do printf está na
+biblioteca, já traduzido, e quem junta tudo no fim é o ligador.
+
+O void entre os parênteses importa. No C17, um protótipo com parênteses
+vazios quer dizer "não digo o que ela recebe", e o gcc deixa de conferir os
+argumentos.
+
+Muitos programas põem os protótipos no alto e o main logo depois, para a
+leitura começar pelo principal.
+
+Onde se erra: mudar a função e esquecer o protótipo. Os dois precisam
+combinar. Se não combinam, o gcc acusa "conflicting types".

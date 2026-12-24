@@ -1,0 +1,23 @@
+Números com nome
+
+Um enum é uma lista de constantes inteiras. A primeira vale 0, e cada uma é
+a anterior mais um, a não ser que você escolha:
+
+    enum Nivel { BAIXO = 1, MEDIO, ALTO = 10, MAXIMO };
+
+    MEDIO    // 2
+    MAXIMO   // 11
+
+É melhor que números soltos no código. Quem lê um case com nome entende na
+hora. Quem lê case 1 precisa procurar.
+
+O compilador já sabe o valor de cada uma. Por isso elas servem em um case,
+onde uma variável const não serve.
+
+Para o C, um enum é um inteiro disfarçado, e aceita qualquer número, até um
+que não está na lista. É bom ter uma resposta depois do switch, como o "?"
+do exercício.
+
+Onde se erra: pôr um default só para calar o aviso. Sem ele, o gcc aponta as
+opções esquecidas toda vez que a lista cresce. Com ele, uma opção nova passa
+em silêncio.

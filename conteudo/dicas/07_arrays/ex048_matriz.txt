@@ -1,0 +1,5 @@
+Esta matriz não tem uma terceira linha, mas o laço passa por lá.
+~
+A linha vem sempre antes da coluna.
+~
+Escreva: soma += m[linha][coluna];

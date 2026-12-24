@@ -1,0 +1,5 @@
+As duas respostas estão na lista, com permissoes no lugar de x.
+~
+Em dar: return permissoes | (1u << n);
+~
+Em tem: return (permissoes & (1u << n)) != 0;

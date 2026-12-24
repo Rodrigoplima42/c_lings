@@ -1,0 +1,23 @@
+Enquanto for verdade
+
+O while serve quando não se sabe quantas voltas serão: até achar, até
+acabar, até alguém desistir.
+
+    int n = 27, passos = 0;
+    while (n != 1) {
+        n = n % 2 == 0 ? n / 2 : 3 * n + 1;
+        passos++;
+    }
+    passos   // 111
+
+Este é o problema de Collatz. Se for par, divide por 2. Se for ímpar,
+multiplica por 3 e soma 1. Até hoje ninguém provou que sempre se chega ao 1.
+
+Todo while tem três peças: o valor antes, a condição e a linha que aproxima
+do fim. Sem a última, a condição nunca muda. No terminal, Ctrl + C encerra
+um programa preso assim.
+
+Às vezes o laço sem fim é de propósito, com uma saída lá dentro.
+
+Onde se erra: mudar o valor na direção errada, ou só dentro de um if que nem
+sempre roda. Acompanhe no papel as duas primeiras voltas.

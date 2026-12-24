@@ -1,0 +1,23 @@
+Quem apresenta as funções
+
+A linguagem C é pequena: não traz nada pronto para escrever na tela. Quem
+faz isso é a biblioteca padrão. O #include cola no seu arquivo o texto de um
+.h, um cabeçalho, com as declarações: o nome de cada função, o que ela
+recebe e o que devolve.
+
+O corpo das funções não está ali. Ele já vem traduzido, e é juntado ao seu
+programa no fim.
+
+    #include <math.h>     // contas
+    #include <string.h>   // textos
+
+    sqrt(81)            // 9
+    strlen("abacate")   // 7
+
+Quem cuida do #include é o preprocessador, que passa antes da tradução. Por
+isso a linha não leva ponto e vírgula.
+
+No terminal, man 3 strlen mostra qual .h a função pede.
+
+Onde se erra: ignorar "implicit declaration". O C antigo aceitava uma função
+que não conhecia e adivinhava os tipos dela, quase sempre errado.

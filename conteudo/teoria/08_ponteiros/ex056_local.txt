@@ -1,0 +1,30 @@
+O endereço vence
+
+As variáveis de uma função moram na pilha. Quando ela acaba, aquele espaço
+passa para a próxima chamada, que escreve por cima. O endereço continua
+sendo um número, só que a casa já é de outro.
+
+O perigo é parecer que funciona. Logo depois da volta, os valores antigos
+podem ainda estar lá. Basta chamar outra função, e eles somem.
+
+Uma saída é quem chama reservar o lugar:
+
+    void preencher(char *destino, int n) {
+        for (int i = 0; i < n; i++) {
+            destino[i] = '*';
+        }
+        destino[n] = '\0';
+    }
+
+    char barra[10];
+    preencher(barra, 3);
+    barra   // "***"
+
+A outra é pedir memória com malloc, que dura até você devolver, e vem mais
+adiante.
+
+Devolver um int ou um double nunca tem esse problema, porque o return copia
+o valor.
+
+Onde se erra: devolver o endereço de um parâmetro. Ele também é uma variável
+da função, e some junto.

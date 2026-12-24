@@ -1,0 +1,29 @@
+Um endereço sem tipo
+
+Um void * é um endereço que não diz o que há nele. Qualquer ponteiro vira
+void * e depois volta, mas não dá para ler nada antes de voltar, porque não
+se sabe quantos bytes são.
+
+    double d = 2.5;
+    const void *p = &d;
+    const double *q = p;
+    *q   // 2.5
+
+É assim que a qsort serve para tudo. Ela só conhece o endereço do começo, a
+quantidade e o tamanho de cada item. Para saber quem vem antes, pergunta à
+sua função:
+
+    int por_tamanho(const void *a, const void *b) {
+        return (int)strlen(a) - (int)strlen(b);
+    }
+
+    char nomes[][5] = {"Rosa", "Eva", "Jo"};
+    qsort(nomes, 3, sizeof nomes[0], por_tamanho);
+    nomes[0]   // "Jo"
+    nomes[2]   // "Rosa"
+
+Só o sinal da resposta importa.
+
+Onde se erra: subtrair dois int quaisquer. Se um é enorme e o outro muito
+negativo, a conta estoura, e o sinal sai trocado. Uma comparação nunca
+estoura, e em C ela já vale 1 ou 0.

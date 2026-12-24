@@ -1,0 +1,23 @@
+A pergunta no fim
+
+No while, a pergunta vem antes, e o corpo pode não rodar nunca. No do while,
+ela vem depois. Serve quando é preciso fazer para ter o que perguntar, como
+mostrar um menu e ver se a escolha vale.
+
+    int saldo = 0;
+    do {
+        saldo -= 10;
+    } while (saldo > 0);
+    saldo   // -10
+
+A condição já era falsa no começo, e o corpo rodou assim mesmo.
+
+É o único laço que leva ponto e vírgula no fim, porque nele a instrução
+acaba nos parênteses, e não na chave.
+
+O que é criado dentro das chaves não existe na condição, que fica do lado de
+fora. Declare antes do do.
+
+Onde se erra: usar este laço quando zero voltas seria uma boa resposta.
+Somar uma lista vazia, por exemplo, não deve somar nada. Pense no menor caso
+possível: ele precisa de uma volta ou de nenhuma?

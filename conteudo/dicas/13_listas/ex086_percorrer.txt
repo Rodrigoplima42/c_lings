@@ -1,0 +1,5 @@
+Um for serve: comece em lista e continue enquanto não for NULL.
+~
+O passo do for, no lugar do i++, é n = n->proximo
+~
+O for é: for (const No *n = lista; n != NULL; n = n->proximo) { soma += n->valor; }

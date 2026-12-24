@@ -1,0 +1,5 @@
+Do jeito que está, o compilador lê: int passos[= 7;] = {0};
+~
+Deixe só o nome e o número.
+~
+Escreva: #define DIAS 7

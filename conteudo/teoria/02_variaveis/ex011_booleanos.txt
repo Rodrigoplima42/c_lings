@@ -1,0 +1,21 @@
+Um tipo que chegou tarde
+
+O C viveu quase 30 anos sem um tipo para verdadeiro e falso. Usava int, e 0
+era o falso. O bool só chegou em 1999. Para não quebrar os programas que já
+tinham criado um bool por conta própria, ele ficou em um cabeçalho à parte.
+
+    bool b = 42;
+    b         // true
+    int n = 42;
+    n == 42   // 1
+
+Qualquer valor diferente de 0 vira true ao entrar em um bool. As comparações
+continuam devolvendo um int, 1 ou 0.
+
+O printf não tem um código para bool. Com %d, sai 1 ou 0.
+
+No C23, a versão mais nova, essas palavras passaram a fazer parte da
+linguagem. Os exercícios usam o C17.
+
+Onde se erra: comparar com true. Se n vale 2, n == true é falso, porque true
+é 1. Escreva só if (n), ou diga o que quer comparar.

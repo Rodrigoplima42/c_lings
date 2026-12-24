@@ -1,0 +1,5 @@
+O restam vale 3 para sempre.
+~
+Falta diminuí-lo a cada volta, depois do printf.
+~
+Escreva: restam--;

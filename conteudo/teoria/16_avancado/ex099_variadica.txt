@@ -1,0 +1,28 @@
+Argumentos sem nome
+
+As reticências dizem: pode vir mais, e eu não sei quanto nem de que tipo. A
+função lê os valores um por um, dizendo o tipo que espera. Ninguém confere
+se ela acertou.
+
+    int maior(int quantos, ...) {
+        va_list lista;
+        va_start(lista, quantos);
+        int m = va_arg(lista, int);
+        for (int i = 1; i < quantos; i++) {
+            int n = va_arg(lista, int);
+            if (n > m) m = n;
+        }
+        va_end(lista);
+        return m;
+    }
+
+    maior(3, 5, 9, 2)   // 9
+
+Ela precisa saber quando parar. Pode ser uma quantidade, como aqui, um valor
+que marca o fim, ou um texto que descreve tudo, como faz o printf.
+
+Os tipos pequenos crescem no caminho: char vira int, e float vira double. É
+por isso que o %f do printf serve para os dois.
+
+Onde se erra: anunciar mais valores do que mandou. A função lê o que estiver
+no lugar, como um printf com códigos de mais.

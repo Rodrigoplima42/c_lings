@@ -1,0 +1,27 @@
+Entrar na frente
+
+Pôr alguém na frente custa o mesmo com dez itens ou com um milhão. Ninguém
+sai do lugar, só mudam dois endereços.
+
+    typedef struct Carta {
+        char naipe;
+        struct Carta *debaixo;
+    } Carta;
+
+    Carta a = {'A', NULL};
+    Carta *topo = &a;
+    Carta b = {'B', topo};
+    topo = &b;
+    topo->naipe            // 'B'
+    topo->debaixo->naipe   // 'A'
+
+A ordem importa. Primeiro a carta nova aponta para quem estava no topo. Só
+depois o topo muda. Ao contrário, o endereço antigo se perderia, e com ele a
+lista inteira.
+
+Quem entra por último é o primeiro a sair. Essa estrutura se chama pilha,
+como a das chamadas de função.
+
+Onde se erra: mexer no nó que chegou sem saber se ele existe. A lista vazia
+é NULL, e não tem campo nenhum. No jeito certo, esse caso nem precisa de um
+if: o novo aponta para NULL, e está pronto.

@@ -1,0 +1,5 @@
+A strcpy copia as letras e o '\0'. Para quantos bytes há espaço?
+~
+Peça um a mais do que o strlen diz.
+~
+Escreva: malloc(strlen(texto) + 1)

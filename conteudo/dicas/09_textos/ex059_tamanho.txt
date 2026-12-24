@@ -1,0 +1,5 @@
+Comece com um contador em 0 e olhe texto[n].
+~
+Enquanto não for '\0', some 1.
+~
+O laço é: while (texto[n] != '\0') { n++; }

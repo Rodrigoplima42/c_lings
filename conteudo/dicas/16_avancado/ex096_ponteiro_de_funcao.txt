@@ -1,0 +1,5 @@
+O parâmetro f está declarado como um número.
+~
+O tipo dele está no enunciado, com o nome já no meio.
+~
+Escreva: void aplicar(int v[], int n, int (*f)(int)) {

@@ -1,0 +1,5 @@
+Os dias são números, e eles, sim, podem ser comparados: a.dia == b.dia
+~
+Os três campos precisam ser iguais. Junte as comparações com &&.
+~
+Escreva: return a.dia == b.dia && a.mes == b.mes && a.ano == b.ano;

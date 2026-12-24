@@ -1,0 +1,5 @@
+O gcc avisa que o valor foi calculado e jogado fora.
+~
+Primeiro chegue ao valor, e depois some.
+~
+Escreva: (*visitas)++;

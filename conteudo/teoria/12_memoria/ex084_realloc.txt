@@ -1,0 +1,26 @@
+Crescer pode ser mudar
+
+O realloc tenta esticar a memória onde ela está. Se o vizinho está ocupado,
+ele pede outro lugar, copia tudo e devolve o antigo. Só ele sabe o que
+aconteceu, e conta no valor que devolve.
+
+    int *v = malloc(sizeof *v);
+    v[0] = 1;
+    for (int i = 1; i < 5; i++) {
+        int *maior = realloc(v, (i + 1) * sizeof *v);
+        if (maior == NULL) break;
+        v = maior;
+        v[i] = v[i - 1] * 2;
+    }
+    v[4]   // 16
+    free(v);
+
+A resposta foi guardada antes em outra variável. Se o realloc recusar, vem
+NULL, e a memória antiga continua valendo. Escrever direto por cima perderia
+o endereço dela.
+
+Com NULL no lugar do endereço, ele faz o mesmo que o malloc.
+
+Onde se erra: crescer de um em um em listas grandes, porque cada vez pode
+copiar tudo. O costume é dobrar o tamanho, como fazem por dentro as listas
+de outras linguagens.

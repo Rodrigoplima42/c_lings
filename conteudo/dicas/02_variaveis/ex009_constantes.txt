@@ -1,0 +1,5 @@
+Não tire o const: ele achou um erro de verdade.
+~
+A saída esperada é a de três semanas.
+~
+Troque o nome na linha do erro: semanas = 3;

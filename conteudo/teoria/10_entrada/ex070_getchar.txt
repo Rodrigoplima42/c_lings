@@ -1,0 +1,26 @@
+Um valor fora da faixa
+
+A getchar precisa poder devolver qualquer um dos 256 bytes possíveis, e
+ainda avisar que a entrada acabou. São 257 respostas, e um char só tem 256.
+Por isso ela devolve um int.
+
+    EOF                  // -1
+    (unsigned char)EOF   // 255
+
+Em um char, o fim da entrada e o byte 255 ficariam iguais. Conforme o
+computador, o laço pararia antes da hora ou não pararia nunca.
+
+O costume é ler e comparar na mesma linha, aproveitando que o = tem um
+valor. Os parênteses são obrigatórios, porque o != é mais forte:
+
+    int x;
+    (x = 9 - 2) != 4   // 1
+    x                  // 7
+    x = 9 != 4;
+    x                  // 1
+
+Na segunda vez, o x guardou a resposta da comparação, e não o valor.
+
+Onde se erra: contar linhas quando a última não termina com '\n'. Um arquivo
+com três linhas pode ter só dois. É por isso que os editores costumam pôr um
+no fim.

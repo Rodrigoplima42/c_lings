@@ -1,0 +1,5 @@
+Na linha do return, o desconto já não existe.
+~
+Declare-o antes do if. Quem não é cliente antigo tem desconto 0.
+~
+Dentro do if, só mude o valor, sem repetir o double.

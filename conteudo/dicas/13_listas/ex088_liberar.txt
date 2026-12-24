@@ -1,0 +1,9 @@
+O passo do for lê n->proximo quando o n já foi devolvido.
+~
+Um while resolve: guarde o próximo, devolva o nó atual e siga para o guardado.
+~
+while (lista != NULL) {
+    No *proximo = lista->proximo;
+    free(lista);
+    lista = proximo;
+}

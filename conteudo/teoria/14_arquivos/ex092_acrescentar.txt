@@ -1,0 +1,28 @@
+Os modos de abrir
+
+Abrir com "w" é dizer "quero começar do zero". O conteúdo antigo some na
+hora do fopen, mesmo que nada seja escrito depois.
+
+Um + junto da letra permite ler e escrever. O "r+" exige que o arquivo
+exista, e escreve por cima do que está lá:
+
+    FILE *f = fopen("fruta.txt", "w");
+    fputs("abacate", f);
+    fclose(f);
+    f = fopen("fruta.txt", "r+");
+    fputs("XY", f);
+    rewind(f);
+    char s[10];
+    fgets(s, sizeof s, f);
+    s   // "XYacate"
+    fclose(f);
+
+Repare que nada foi empurrado. Um arquivo é uma fila de bytes, e não dá para
+inserir no meio. Quem precisa disso reescreve o resto.
+
+Acrescentar no fim é o caso dos registros, os logs. Cada escrita vai para o
+fim, mesmo que outro programa tenha escrito antes.
+
+Onde se erra: usar "w" por hábito em um arquivo que importa. Não há como
+desfazer. Antes de escolher a letra, pergunte o que deve acontecer com o que
+já existe.

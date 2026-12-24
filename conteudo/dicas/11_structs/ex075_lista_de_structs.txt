@@ -1,0 +1,5 @@
+compras é o array inteiro. Quem tem preço é cada item dele.
+~
+O primeiro item é compras[0], e o preço dele, compras[0].preco
+~
+Escreva: total += compras[i].preco * compras[i].quantidade;

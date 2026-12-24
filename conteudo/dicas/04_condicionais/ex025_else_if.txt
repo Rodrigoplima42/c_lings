@@ -1,0 +1,3 @@
+Um 9 também é maior que 5, e a pergunta do 5 vem primeiro.
+~
+Pergunte da maior nota para a menor.

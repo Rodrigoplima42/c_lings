@@ -1,0 +1,25 @@
+O que ainda está a caminho
+
+Escrever no disco é lento. O C junta os pedaços na memória, em um buffer, e
+só manda quando ele enche ou quando o arquivo é fechado. Até lá, quem abrir
+o arquivo pode não ver nada.
+
+    FILE *f = fopen("nota.txt", "w");
+    fprintf(f, "%s: %.1f\n", "Ana", 9.5);
+    fclose(f)   // 0
+
+A resposta 0 diz que deu certo. Um disco cheio pode só aparecer nessa hora,
+e poucos programas conferem.
+
+Se você precisa mandar tudo e continuar com o arquivo aberto, existe a
+fflush.
+
+A tela também é um arquivo, chamado stdout. O printf é só um atalho:
+
+    fprintf(stdout, "oi\n");   // oi
+
+Mensagens de erro costumam ir para outro, o stderr, que não espera.
+
+Onde se erra: deixar para fechar no fim do main e ler o arquivo antes disso.
+Feche assim que terminar de escrever. Também há um limite de arquivos
+abertos ao mesmo tempo, e quem nunca fecha chega lá.

@@ -1,0 +1,5 @@
+O sumiu.txt não existe, então o fopen devolveu NULL.
+~
+Confira logo depois do fopen, antes de ler.
+~
+Escreva: if (arquivo == NULL) { return -1; }

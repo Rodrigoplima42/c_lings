@@ -1,0 +1,5 @@
+Falta tratar o zero.
+~
+Depois dos dois if, só sobra uma possibilidade.
+~
+Escreva no fim: return 0;

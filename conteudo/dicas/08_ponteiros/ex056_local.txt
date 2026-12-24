@@ -1,0 +1,5 @@
+Leve o int v[3]; para o main.
+~
+A função passa a receber o array e a não devolver nada: void quadrados(int v[])
+~
+No main: int v[3]; e quadrados(v); E tire o return da função.

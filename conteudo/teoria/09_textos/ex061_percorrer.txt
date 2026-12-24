@@ -1,0 +1,25 @@
+Andar até o zero
+
+Percorrer um texto é percorrer um array sem saber o tamanho. Não é preciso
+perguntar antes, porque o próprio texto avisa onde acaba.
+
+Dá para fazer com uma posição ou com um ponteiro que anda. Este troca os
+espaços por traços:
+
+    char s[] = "o rato roeu";
+    for (char *p = s; *p != '\0'; p++) {
+        if (*p == ' ') {
+            *p = '-';
+        }
+    }
+    s   // "o-rato-roeu"
+
+Como o '\0' vale 0, e 0 é falso, muita gente escreve só *p na condição. É a
+mesma coisa, mais curta.
+
+A volta em que aparece o zero não roda. Com um texto vazio, não há volta
+nenhuma, e está certo.
+
+Onde se erra: trocar as aspas. ' ' é um caractere, ou seja, um número. " " é
+um texto, ou seja, um endereço. Comparar um com o outro não faz sentido, e o
+gcc avisa: "comparison between pointer and integer".

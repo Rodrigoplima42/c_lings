@@ -1,0 +1,5 @@
+O ponteiro está no @, e o domínio começa no caractere seguinte.
+~
+Somar 1 a um ponteiro o leva para o próximo. Mas não some nada a um NULL.
+~
+Confira antes: if (arroba == NULL) { return NULL; } E no fim: return arroba + 1;

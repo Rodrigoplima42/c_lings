@@ -1,0 +1,27 @@
+Ponto ou seta
+
+O ponto é para quando você tem o struct. A seta é para quando tem o endereço
+dele.
+
+    typedef struct {
+        int hora, minuto;
+    } Relogio;
+
+    void adiantar(Relogio *r) {
+        r->hora = (r->hora + 1) % 24;
+    }
+
+    Relogio r = {23, 30};
+    adiantar(&r);
+    r.hora   // 0
+
+A forma longa, (*r).hora, faz o mesmo. Os parênteses são obrigatórios,
+porque o ponto é mais forte que o *. A seta existe para ninguém precisar
+escrever isso.
+
+Mandar o endereço tem outra vantagem. Um struct pode ser grande, e copiá-lo
+a cada chamada custa. O endereço tem sempre 8 bytes. Se a função só vai ler,
+peça um const Relogio *, e ninguém se assusta.
+
+Onde se erra: trocar o ponto pela seta e achar que acabou. Como em qualquer
+ponteiro, o tipo do parâmetro e a chamada mudam junto.

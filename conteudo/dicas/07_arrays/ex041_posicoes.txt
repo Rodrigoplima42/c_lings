@@ -1,0 +1,5 @@
+Não existe a posição 5: são cinco valores, mas a contagem começa em 0.
+~
+A última posição é sempre o tamanho menos 1.
+~
+Use temperaturas[0] e temperaturas[4]

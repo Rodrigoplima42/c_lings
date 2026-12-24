@@ -1,0 +1,28 @@
+Os mesmos bytes, outros olhos
+
+Os campos de um union começam todos no mesmo endereço. O tamanho é o do
+maior, e não a soma.
+
+    union Numero {
+        int inteiro;
+        double real;
+        char bytes[8];
+    };
+
+    union Numero n;
+    n.inteiro = 65;
+    sizeof n     // 8
+    n.bytes[0]   // 'A'
+
+Guardar por um campo e ler por outro mostra os mesmos bytes de outro jeito.
+O 65, visto como letra, é o A.
+
+Ele economiza memória quando só um dos valores existe de cada vez. A
+linguagem Lua, que é escrita em C, guarda assim as variáveis: uma etiqueta
+com o tipo e um union com o valor.
+
+O C não liga a etiqueta ao union. Quem mantém os dois de acordo é você.
+
+Onde se erra: ler sem olhar a etiqueta, ou mudar o valor e esquecê-la. Os
+bytes de um double lidos como endereço levam a um lugar qualquer, e o
+programa cai.

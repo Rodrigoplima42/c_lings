@@ -1,0 +1,23 @@
+Uma linha de cada vez
+
+A fgets lê até o fim da linha ou até encher o array, o que vier antes. Como
+recebe o tamanho, ela nunca passa do fim.
+
+O '\n' vem junto, e isso tem uma utilidade: se ele está lá, a linha coube
+inteira. Se não está, ficou um pedaço por ler ou o arquivo acabou.
+
+A strcspn ajuda a achá-lo. Ela conta quantos caracteres há antes de qualquer
+um dos que você listar:
+
+    strcspn("sim\n", "\n")   // 3
+    strcspn("sim", "\n")     // 3
+    strcspn("a=1;b", ";=")   // 1
+
+Se não acha nenhum, dá o tamanho do texto, que é a posição do zero. Nos dois
+casos é um lugar em que dá para escrever sem medo.
+
+Existia uma função chamada gets, que não recebia tamanho. Era tão perigosa
+que foi tirada da linguagem em 2011.
+
+Onde se erra: ler um número com a scanf e depois uma linha com a fgets. O
+Enter do número ficou na fila, e a fgets lê uma linha vazia.

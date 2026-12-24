@@ -1,0 +1,5 @@
+Só o campo vidas recebeu um valor.
+~
+Dê o valor das vidas na mesma linha em que o jogador é criado.
+~
+Escreva: Jogador j = {.vidas = 3};

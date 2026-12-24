@@ -1,0 +1,5 @@
+Cada anotação apaga as anteriores.
+~
+Mude o modo com que a função anotar abre o arquivo.
+~
+Escreva: fopen("diario.txt", "a")

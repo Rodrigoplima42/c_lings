@@ -1,0 +1,26 @@
+Dois passos até o valor
+
+A regra é a de sempre: para mudar algo de quem chamou, a função precisa do
+endereço desse algo. Se o algo é um ponteiro, o endereço dele é um ponteiro
+para ponteiro.
+
+    void soltar(int **pp) {
+        *pp = NULL;
+    }
+
+    int x = 5;
+    int *p = &x;
+    int **pp = &p;
+    **pp        // 5
+    soltar(&p);
+    p == NULL   // 1
+
+São três níveis: pp é onde mora o ponteiro, *pp é o ponteiro, e **pp é o
+valor. Conte cada asterisco como um passo.
+
+Você vai ver isso no main de muitos programas. O char **argv é a lista dos
+textos que vieram do terminal, um ponteiro para cada palavra.
+
+Onde se erra: na ordem dos operadores. *pp++ anda com o ponteiro da própria
+função, e não com o de quem chamou. Para mexer no nível do meio, é preciso
+isolá-lo com parênteses.

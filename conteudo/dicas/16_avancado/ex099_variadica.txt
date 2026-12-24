@@ -1,0 +1,5 @@
+O laço já dá uma volta para cada valor. Falta somar.
+~
+Cada chamada de va_arg anda sozinha para o próximo.
+~
+Escreva: soma += va_arg(lista, int);

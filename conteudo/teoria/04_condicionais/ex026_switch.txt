@@ -1,0 +1,28 @@
+Pular para o rótulo
+
+Os case são rótulos, lugares para onde pular. O switch calcula o valor, pula
+para o rótulo certo e segue descendo. Os outros rótulos no caminho não param
+nada.
+
+Essa queda ajuda quando vários valores têm a mesma resposta:
+
+    int mes = 4;
+    int dias;
+    switch (mes) {
+        case 2:
+            dias = 28;
+            break;
+        case 4: case 6: case 9: case 11:
+            dias = 30;
+            break;
+        default:
+            dias = 31;
+    }
+    dias   // 30
+
+Só valem inteiros: números, caracteres e enums. Cada case precisa ser um
+valor fixo, então uma faixa ou um texto pedem if.
+
+Onde se erra: acrescentar um case no fim da lista. O que antes era o último
+talvez não tivesse break, porque não precisava. Agora precisa. É por isso
+que muita gente põe um até no último.

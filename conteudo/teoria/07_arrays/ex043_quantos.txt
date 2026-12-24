@@ -1,0 +1,22 @@
+Uma conta que se corrige
+
+O sizeof de um array dá o total em bytes. Dividindo pelo tamanho de um item,
+sai a quantidade, seja qual for o tipo:
+
+    double notas[] = {7.5, 8, 9};
+    sizeof notas                     // 24
+    sizeof notas[0]                  // 8
+    sizeof notas / sizeof notas[0]   // 3
+
+A conta sai pronta do compilador e não custa nada ao programa. E, se amanhã
+o array ganhar um item, ela se corrige sozinha. Um 3 escrito à mão, não.
+
+Com textos, o zero que marca o fim também entra:
+
+    char s[] = "oi";
+    sizeof s    // 3
+    strlen(s)   // 2
+
+Onde se erra: fazer essa conta com um ponteiro. O sizeof passa a ser o do
+endereço, sempre 8, e a divisão dá um número sem sentido. É o que acontece
+quando o array chega a uma função, como mostra o próximo exercício.

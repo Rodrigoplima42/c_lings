@@ -1,0 +1,5 @@
+O Oi! virou parte de um comentário.
+~
+O primeiro comentário só termina no */ do segundo.
+~
+Feche o primeiro na mesma linha, com */

@@ -1,0 +1,22 @@
+O número que dá a volta
+
+Um unsigned usa todos os bits para o número, e nenhum para o sinal. Abaixo
+de 0 não há nada, e a conta dá a volta, como um hodômetro antigo girando
+para trás.
+
+    unsigned u = 0;
+    u - 1          // 4294967295
+    u - 1 > 1000   // 1
+
+Isso é definido pelo padrão, ao contrário do estouro em um int.
+
+Os tamanhos em C não têm sinal: o que o sizeof devolve, o que a strlen
+devolve. É fácil cair nisso sem escrever unsigned em lugar nenhum:
+
+    strlen("") - 1 > 100   // 1
+
+O texto está vazio, e a conta deu um número gigantesco.
+
+Onde se erra: misturar um int e um unsigned na mesma conta. É o int que é
+convertido, e um negativo vira enorme. Se a diferença pode ficar negativa,
+converta os dois para int antes de subtrair.

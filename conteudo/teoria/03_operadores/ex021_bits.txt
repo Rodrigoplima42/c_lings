@@ -1,0 +1,21 @@
+Muitos sins e nãos em um número
+
+Cada bit vale o dobro do vizinho da direita: 1, 2, 4, 8. O número 10 é 1010
+em binário, com os bits 1 e 3 ligados. A contagem começa no 0, pela direita.
+
+    1u << 4    // 16
+    10u & 8u   // 8
+    10u & 4u   // 0
+    10u ^ 2u   // 8
+
+O & deixa só o que está ligado nos dois. O ^ inverte os bits que você
+indicar: aqui, desligou o bit 1. Existe também o ~, que inverte todos.
+
+O Linux guarda assim as permissões de um arquivo: ler é 4, escrever é 2, e
+executar é 1. Um chmod com 6 é ler e escrever:
+
+    4 | 2   // 6
+
+Onde se erra: esperar que o & responda 1. Ele devolve o próprio bit, que
+vale 8 no caso do bit 3. Para ter só sim ou não, veja se o resultado é
+diferente de zero.

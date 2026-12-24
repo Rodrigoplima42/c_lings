@@ -1,0 +1,25 @@
+Um byte a mais
+
+A strlen conta as letras, e o zero fica de fora. Mas ele também precisa de
+um lugar:
+
+    const char *s = "mar";
+    strlen(s)      // 3
+    sizeof "mar"   // 4
+
+Por que às vezes funciona sem ele? O malloc arredonda os tamanhos, e
+costumam sobrar alguns bytes. Com outro texto, o zero cai em cima do que é
+de outro. O c_lings encosta cada bloco no fim exato, para o erro aparecer
+sempre.
+
+Os parênteses mudam tudo. Aqui a soma é no endereço, e a contagem começa na
+segunda letra:
+
+    strlen(s + 1)   // 2
+
+Quem recebe uma memória pedida dentro de uma função passa a ser o dono dela,
+e fica devendo o free. Vale para esta função e para a strdup.
+
+Onde se erra: ao juntar dois textos em um bloco novo. São as letras do
+primeiro, as do segundo e um zero só, no fim de tudo. É fácil esquecer
+justamente o último.

@@ -1,0 +1,26 @@
+Por que não existe o ==
+
+Entre os campos de um struct pode haver espaços vazios, e neles há lixo:
+
+    typedef struct {
+        char letra;
+        int numero;
+    } Placa;
+
+    sizeof(Placa)   // 8
+
+Os campos somam 5 bytes. Os outros 3 são enchimento. Comparando byte a byte,
+duas placas iguais poderiam sair diferentes. Por isso a memcmp também não
+serve aqui.
+
+E, se um campo fosse um ponteiro, o que seria igual: o endereço ou o que
+está nele? O C não escolhe por você.
+
+Cada campo pede a sua comparação. Números, com ==. Textos, com strcmp. E
+double, com uma folga.
+
+Pôr isso em uma função com um nome claro é o ideal. Se o struct ganhar um
+campo, há um lugar só para mudar.
+
+Onde se erra: esquecer um dos campos. A função acerta quase sempre, e erra
+justamente quando só ele difere. Teste mudando um campo de cada vez.

@@ -1,0 +1,22 @@
+A ordem escondida
+
+Cada operador tem uma força. Primeiro *, / e %. Depois + e -. Depois as
+comparações, o &&, o || e, por último, o =.
+
+    2 + 3 * 4    // 14
+    20 / 2 * 5   // 50
+    1 + 1 == 2   // 1
+
+No empate, vai da esquerda para a direita: 20 / 2 * 5 é (20 / 2) * 5.
+
+Um caso foge do esperado. O & e o |, que mexem em bits, são mais fracos que
+o ==. O próprio criador do C, Dennis Ritchie, escreveu que teria sido melhor
+trocar essa ordem, mas já havia programas demais.
+
+    (6 & 2) == 2   // 1
+
+Sem os parênteses, a conta seria 6 & (2 == 2), que dá 0.
+
+Onde se erra: tentar decorar a tabela inteira. Quase ninguém sabe de cor. Na
+dúvida, ponha parênteses. Eles não custam nada e contam a sua intenção a
+quem lê.

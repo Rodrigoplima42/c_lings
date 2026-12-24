@@ -1,0 +1,5 @@
+O gcc diz que idade não foi declarada.
+~
+O tipo vem antes do nome.
+~
+Escreva: int idade = 30;

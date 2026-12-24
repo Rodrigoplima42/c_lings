@@ -1,0 +1,5 @@
+O erro diz que o tipo bool é desconhecido.
+~
+Mais um #include, junto do outro.
+~
+Escreva: #include <stdbool.h>

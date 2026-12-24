@@ -1,0 +1,24 @@
+Emprestar o endereço
+
+O C só passa cópias. Um endereço também é passado por cópia, mas a cópia de
+um endereço leva à mesma casa.
+
+    void zerar(int *n) {
+        *n = 0;
+    }
+
+    int pontos = 50;
+    zerar(&pontos);
+    pontos   // 0
+
+Dentro da função, n sozinho é o endereço, que é só dela. Com o *, é a
+variável de quem chamou.
+
+O & na chamada tem uma vantagem: quem lê vê, ali mesmo, que aquela variável
+pode mudar. Em C++, com as referências, isso fica escondido.
+
+É assim que funciona a scanf, que guarda na sua variável o que foi digitado.
+
+Onde se erra: mudar só uma parte. São três lugares que precisam combinar: o
+tipo do parâmetro, o * no corpo e o & na chamada. O gcc reclama do que
+faltar, com "pointer from integer" ou "integer from pointer".

@@ -1,0 +1,19 @@
+A distância até o começo
+
+Os itens de um array ficam colados na memória. A posição diz quantos itens
+andar a partir do começo. O primeiro está a zero passos, e por isso é o 0.
+
+    int v[4] = {5, 10, 15, 20};
+    v[2]   // 15
+    v[3]   // 20
+
+O C não guarda o tamanho junto do array, e não confere a posição. v[10] faz
+a mesma conta, chega a um lugar que não é do array e lê o que estiver lá.
+Escrever ali é pior, porque estraga outra coisa.
+
+Muitas falhas de segurança das últimas décadas são exatamente isto. O
+c_lings põe uma conferência em volta, para o programa cair na hora. Fora
+daqui, o -fsanitize=address do gcc faz esse papel.
+
+Onde se erra: confundir quantidade com posição. O número da declaração é
+quantos cabem. A última posição é uma a menos.

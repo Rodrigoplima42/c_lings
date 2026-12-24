@@ -1,0 +1,5 @@
+Só o primeiro valor é um inteiro. Os outros dois foram lidos pelo campo errado.
+~
+Faça um switch com v.tipo, com um case para cada opção do enum.
+~
+O real sai com %.2f, e o texto, com %s. Não esqueça o break em cada case.

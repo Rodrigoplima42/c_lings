@@ -1,0 +1,5 @@
+Os parâmetros viram ponteiros: int *a, int *b
+~
+Dentro da função, use *a e *b no lugar de a e b.
+~
+O main passa os endereços: trocar(&x, &y);

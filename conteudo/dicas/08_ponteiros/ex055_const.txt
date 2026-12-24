@@ -1,0 +1,3 @@
+Não tire o const do array: a promessa é que falta.
+~
+Escreva: int contar_pares(const int *v, int n)

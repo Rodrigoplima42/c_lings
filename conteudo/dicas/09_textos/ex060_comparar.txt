@@ -1,0 +1,5 @@
+Use a strcmp, com os dois textos.
+~
+Cuidado: ela devolve 0, que é falso, justamente quando são iguais.
+~
+Escreva: return strcmp(tentativa, senha) == 0;

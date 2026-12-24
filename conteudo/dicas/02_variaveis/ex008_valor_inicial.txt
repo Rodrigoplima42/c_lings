@@ -1,0 +1,5 @@
+A primeira conta usa um total que ninguém definiu.
+~
+Para uma soma, o começo certo é 0.
+~
+Escreva: int total = 0;

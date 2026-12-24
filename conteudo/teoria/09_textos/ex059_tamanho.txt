@@ -1,0 +1,21 @@
+O preço de não guardar
+
+Muitas linguagens guardam o tamanho ao lado do texto. O C escolheu gastar um
+byte só, o do zero, em uma época em que a memória era contada. O preço é que
+saber o tamanho exige andar pelo texto inteiro.
+
+    strlen("pão")   // 4
+    sizeof "pão"    // 5
+    strlen("")      // 0
+
+Ele conta bytes, e não letras: o ã ocupa 2. E o sizeof conta também o zero
+do fim.
+
+Em um texto curto, o passeio nem se nota. Dentro da condição de um laço, ele
+pode se repetir a cada volta. Com um texto de um milhão de letras, isso vira
+um trilhão de passos. Se você precisa do tamanho várias vezes, guarde-o em
+uma variável.
+
+Onde se erra: contar o zero junto. Ele marca o fim, mas não faz parte do
+texto. Confira com o texto vazio: o primeiro byte já é o zero, e a resposta
+tem que ser 0.

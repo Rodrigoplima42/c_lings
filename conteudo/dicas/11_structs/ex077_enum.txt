@@ -1,0 +1,5 @@
+A mensagem diz o nome da opção que ficou sem um case.
+~
+Ponha mais um case dentro do switch, igual aos outros. O texto está no main.
+~
+Escreva: case ENVIADO: return "a caminho";

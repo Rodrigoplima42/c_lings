@@ -1,0 +1,19 @@
+Vários tamanhos de inteiro
+
+Um int tem 32 bits. São uns 4 bilhões de combinações, metade para os
+negativos. O limits.h dá nome aos limites:
+
+    INT_MAX             // 2147483647
+    LLONG_MAX           // 9223372036854775807
+    sizeof(long long)   // 8
+
+O padrão só garante tamanhos mínimos. O long, por exemplo, tem 8 bytes no
+Linux de 64 bits e 4 no Windows. Quando o tamanho importa, o stdint.h tem
+nomes que não deixam dúvida: int32_t, int64_t, uint8_t.
+
+O printf precisa saber o tamanho, porque lê a quantidade de bytes que o
+código manda. É %ld para long e %zu para size_t.
+
+Onde se erra: mudar o tipo da variável e esquecer o formato. São dois
+lugares, e o printf só olha um deles. O gcc avisa com "format expects
+argument of type".

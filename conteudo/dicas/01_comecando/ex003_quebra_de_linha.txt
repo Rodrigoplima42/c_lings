@@ -1,0 +1,5 @@
+As três saíram grudadas: umdoistrês
+~
+O \n vai no fim de cada texto, antes de fechar as aspas.
+~
+Assim: printf("um\n");

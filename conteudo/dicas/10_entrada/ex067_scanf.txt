@@ -1,0 +1,5 @@
+O scanf recebeu os valores, que ainda são lixo, e não os lugares onde guardar.
+~
+Ponha um & na frente de cada variável.
+~
+Escreva: scanf("%d %d", &a, &b);

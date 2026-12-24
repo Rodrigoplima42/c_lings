@@ -1,0 +1,25 @@
+Um apelido para o tipo
+
+O typedef não cria um tipo: dá mais um nome a um que já existe. Escreva como
+se fosse declarar uma variável e ponha typedef na frente. O que seria o nome
+da variável vira o nome do tipo.
+
+    typedef unsigned char Byte;
+    typedef struct {
+        int largura, altura;
+    } Tela;
+
+    Byte b = 200;
+    Tela t = {80, 24};
+    sizeof b    // 1
+    t.largura   // 80
+
+O struct do exemplo não tem nome próprio, só o apelido. Quando ele precisa
+falar de si mesmo, como nas listas ligadas, é preciso dar um nome a ele
+também.
+
+O size_t, o int64_t e o FILE são apelidos assim, criados pela biblioteca.
+
+Onde se erra: no lugar do nome. O apelido vem depois da chave que fecha. Um
+nome logo depois da palavra struct é outra coisa, que só funciona com a
+palavra na frente.

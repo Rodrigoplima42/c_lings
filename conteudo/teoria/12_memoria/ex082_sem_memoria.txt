@@ -1,0 +1,19 @@
+A resposta pode ser não
+
+O malloc pode recusar, e diz isso com NULL. Acontece com pedidos absurdos,
+quase sempre fruto de uma conta errada ou de um tamanho que veio de fora.
+
+    void *p = malloc((size_t)1 << 62);
+    p == NULL   // 1
+
+O C trata erros assim: cada função devolve um valor que diz se deu certo, e
+quem chamou confere. Quando ela mesma não tem como resolver, passa o aviso
+adiante, para quem a chamou.
+
+O Linux tem uma surpresa. Ele costuma prometer mais memória do que tem, e só
+entrega quando você usa. Um pedido pode dar certo, e o programa ser
+encerrado mais tarde. Em aparelhos pequenos, como um sensor, a memória acaba
+de verdade, e conferir é rotina.
+
+Onde se erra: conferir, mostrar uma mensagem e seguir em frente. Depois do
+if, o ponteiro continua nulo. É preciso sair da função ali.

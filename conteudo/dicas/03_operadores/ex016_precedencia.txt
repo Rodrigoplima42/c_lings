@@ -1,0 +1,3 @@
+Do jeito que está, só a largura é multiplicada por 2.
+~
+Escreva: return 2 * (largura + altura);

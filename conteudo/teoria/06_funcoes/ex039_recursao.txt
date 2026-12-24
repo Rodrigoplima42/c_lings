@@ -1,0 +1,26 @@
+A pilha de chamadas
+
+Cada chamada ganha um pedaço da pilha para os parâmetros e as variáveis
+dela. Quando uma função chama a si mesma, a primeira fica esperando, com o
+pedaço dela guardado. Os pedaços se acumulam, e são devolvidos na volta.
+
+    int mdc(int a, int b) {
+        if (b == 0) {
+            return a;
+        }
+        return mdc(b, a % b);
+    }
+
+    mdc(48, 18)   // 6
+
+Este é o algoritmo de Euclides para o maior divisor comum, com mais de 2 mil
+anos.
+
+Duas coisas fazem uma recursão funcionar: cada chamada leva um problema
+menor, e existe um caso que responde direto.
+
+A pilha costuma ter 8 MB no Linux. Sem o caso que para, ela acaba em um
+instante, e o programa cai. É o famoso stack overflow.
+
+Onde se erra: escolher um caso de parada que pode ser pulado. Pense no menor
+valor que pode chegar, e no que acontece com ele.
