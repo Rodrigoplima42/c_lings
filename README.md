@@ -20,6 +20,8 @@ do bashlings e do gitlings.
 Precisa do GCC 13 ou mais novo e do Python 3.12 ou mais novo, que faz o próprio
 c_lings funcionar. Não há mais nada para instalar. Os exercícios usam C17.
 
+**Para ler ou imprimir:** a teoria deste curso também está em uma [apostila em PDF](https://github.com/Rodrigoplima42/buglings-curse/blob/main/pdf/apostila-c.pdf), com desenhos. A numeração é a mesma dos exercícios.
+
 ## Como usar
 
 ```sh
